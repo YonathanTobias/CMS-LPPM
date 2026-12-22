@@ -23,7 +23,7 @@ class CategoryController extends Controller
             'description' => 'nullable|string|max:255',
         ]);
 
-        $validated['slug'] = Str::slug($validated['name']);
+        $validated['slug'] = generate_unique_slug(Category::class, $validated['name']);
         Category::create($validated);
 
         return back()->with('success', 'Kategori baru berhasil dibuat.');
@@ -37,7 +37,7 @@ class CategoryController extends Controller
             'description' => 'nullable|string|max:255',
         ]);
 
-        $validated['slug'] = Str::slug($validated['name']);
+        $validated['slug'] = generate_unique_slug(Category::class, $validated['name'], $category->id);
         $category->update($validated);
 
         return back()->with('success', 'Kategori berhasil diperbarui.');

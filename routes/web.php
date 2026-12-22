@@ -50,7 +50,7 @@ Route::get('/halaman/{slug}', [HomeController::class, 'page'])->name('page');
 
 // Contact & Message
 Route::get('/kontak', [HomeController::class, 'contact'])->name('contact');
-Route::post('/kontak/kirim', [HomeController::class, 'sendMessage'])->name('contact.send');
+Route::post('/kontak/kirim', [HomeController::class, 'sendMessage'])->middleware('throttle:5,1')->name('contact.send');
 
 
 /*
@@ -59,10 +59,10 @@ Route::post('/kontak/kirim', [HomeController::class, 'sendMessage'])->name('cont
 |--------------------------------------------------------------------------
 */
 Route::get('/sugar', [AuthController::class, 'showLoginForm'])->name('admin.login');
-Route::post('/sugar', [AuthController::class, 'login'])->name('admin.login.submit');
+Route::post('/sugar', [AuthController::class, 'login'])->middleware('throttle:10,1')->name('admin.login.submit');
 Route::get('/login', fn() => redirect()->route('admin.login'));
 Route::get('/admin/login', fn() => redirect()->route('admin.login'));
-Route::post('/admin/login', [AuthController::class, 'login']);
+Route::post('/admin/login', [AuthController::class, 'login'])->middleware('throttle:10,1');
 
 Route::prefix('admin')->name('admin.')->group(function () {
     Route::post('/logout', [AuthController::class, 'logout'])->name('logout');

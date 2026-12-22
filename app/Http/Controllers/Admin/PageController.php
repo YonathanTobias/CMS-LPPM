@@ -35,7 +35,7 @@ class PageController extends Controller
             'order_index' => 'nullable|integer',
         ]);
 
-        $validated['slug'] = Str::slug($validated['title']);
+        $validated['slug'] = generate_unique_slug(Page::class, $validated['title']);
         $validated['is_published'] = $request->has('is_published');
         $validated['order_index'] = $request->input('order_index', 0);
         $validated['content'] = $validated['content'] ?? '';
@@ -75,7 +75,7 @@ class PageController extends Controller
             'order_index' => 'nullable|integer',
         ]);
 
-        $validated['slug'] = Str::slug($validated['title']);
+        $validated['slug'] = generate_unique_slug(Page::class, $validated['title'], $page->id);
         $validated['is_published'] = $request->has('is_published');
         $validated['order_index'] = $request->input('order_index', 0);
         $validated['content'] = $validated['content'] ?? '';

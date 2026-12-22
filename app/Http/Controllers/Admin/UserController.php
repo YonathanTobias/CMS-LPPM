@@ -12,8 +12,8 @@ class UserController extends Controller
 {
     public function index()
     {
-        // Normalize any legacy role names to 'admin'
-        User::whereNotIn('role', ['super_admin', 'admin'])->update(['role' => 'admin']);
+        // Normalize any legacy role names to 'admin' while preserving valid roles
+        User::whereNotIn('role', ['super_admin', 'division_admin', 'admin'])->update(['role' => 'admin']);
 
         $users = User::latest()->paginate(15);
         return view('admin.users.index', compact('users'));

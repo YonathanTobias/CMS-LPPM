@@ -25,7 +25,27 @@ class SettingController extends Controller
      */
     public function update(Request $request)
     {
-        $data = $request->except(['_token', 'logo', 'hero_image']);
+        $allowedKeys = [
+            'division_type', 'division_name', 'division_short_name', 'division_acronym',
+            'division_tagline', 'division_icon', 'parent_institution',
+            'theme_primary_color', 'theme_secondary_color', 'theme_accent_color',
+            'hero_banner_title', 'hero_banner_subtitle',
+            'about_title', 'about_description', 'vision', 'mission',
+            'prodi_degree', 'prodi_accreditation', 'prodi_graduate_profile',
+            'enable_services', 'feature_page_builder_enabled',
+            'info_box_icon', 'info_box_title', 'info_box_description',
+            'info_box_point_1', 'info_box_point_2', 'info_box_point_3', 'info_box_point_4',
+            'info_box_btn1_text', 'info_box_btn1_link', 'info_box_btn1_url',
+            'info_box_btn2_text', 'info_box_btn2_link', 'info_box_btn2_url',
+            'contact_email', 'contact_phone', 'contact_whatsapp',
+            'enable_whatsapp_floating', 'whatsapp_floating_message',
+            'contact_room', 'contact_address', 'operating_hours', 'google_maps_embed',
+            'social_instagram', 'social_facebook', 'social_youtube', 'social_website',
+            'stat_1_number', 'stat_1_label', 'stat_2_number', 'stat_2_label',
+            'stat_3_number', 'stat_3_label', 'stat_4_number', 'stat_4_label',
+        ];
+
+        $data = $request->only($allowedKeys);
 
         // Handle file uploads (Logo & Hero Image) with Auto-Compression
         if ($request->hasFile('logo')) {

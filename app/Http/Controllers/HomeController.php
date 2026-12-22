@@ -14,6 +14,7 @@ use App\Models\Service;
 use App\Models\TeamMember;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
 
 class HomeController extends Controller
 {
@@ -74,7 +75,7 @@ class HomeController extends Controller
             return redirect()->route('home');
         }
 
-        $service = Service::where('slug', $slug)->firstOrFail();
+        $service = Service::where('slug', $slug)->where('is_active', true)->firstOrFail();
         $otherServices = Service::active()->where('id', '!=', $service->id)->take(4)->get();
         return view('frontend.services.show', compact('service', 'otherServices'));
     }
@@ -150,7 +151,7 @@ class HomeController extends Controller
      */
     public function eventDetail($slug)
     {
-        $event = Event::where('slug', $slug)->firstOrFail();
+        $event = Event::where('slug', $slug)->where('is_active', true)->firstOrFail();
         $otherEvents = Event::where('id', '!=', $event->id)->where('is_active', true)->latest('start_date')->take(4)->get();
         return view('frontend.events.show', compact('event', 'otherEvents'));
     }
@@ -187,11 +188,14 @@ class HomeController extends Controller
      */
     public function downloadDocument($id)
     {
-        $document = Document::findOrFail($id);
+        $document = Document::published()->findOrFail($id);
         $document->increment('downloads_count');
 
-        if (Storage::disk('public')->exists($document->file_path)) {
-            return Storage::disk('public')->download($document->file_path, $document->title . '.' . pathinfo($document->file_path, PATHINFO_EXTENSION));
+        if (!str_starts_with($document->file_path, 'http') && Storage::disk('public')->exists($document->file_path)) {
+            $safeName = Str::slug($document->title) ?: 'dokumen';
+            $ext = pathinfo($document->file_path, PATHINFO_EXTENSION);
+            $downloadName = $ext ? "{$safeName}.{$ext}" : $safeName;
+            return Storage::disk('public')->download($document->file_path, $downloadName);
         }
 
         // If file is external or not in local storage, redirect to file URL or back

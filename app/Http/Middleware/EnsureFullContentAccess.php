@@ -16,7 +16,7 @@ class EnsureFullContentAccess
      */
     public function handle(Request $request, Closure $next): Response
     {
-        if (!$request->user() || !$request->user()->isSuperAdmin()) {
+        if (!$request->user() || !in_array($request->user()->role, ['super_admin', 'division_admin'], true)) {
             return redirect()->route('admin.posts.index')->with('error', 'Akses ditolak. Akun Admin hanya memiliki akses untuk mengelola Berita & Kategori.');
         }
 

@@ -92,7 +92,7 @@ class TeamMemberController extends Controller
     public function updateChart(Request $request)
     {
         $request->validate([
-            'organization_chart' => 'nullable|image|mimes:jpeg,png,jpg,webp,svg|max:5120',
+            'organization_chart' => 'nullable|image|mimes:jpeg,png,jpg,webp|max:5120',
             'organization_display_mode' => 'required|in:both,tab,chart_only,members_only',
         ]);
 

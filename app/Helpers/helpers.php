@@ -64,3 +64,26 @@ if (!function_exists('get_nav_menus')) {
         }
     }
 }
+
+if (!function_exists('generate_unique_slug')) {
+    /**
+     * Generate a unique slug for the given Eloquent model class.
+     */
+    function generate_unique_slug(string $modelClass, string $title, ?int $ignoreId = null): string
+    {
+        $base = \Illuminate\Support\Str::slug($title) ?: 'item';
+        $slug = $base;
+        $counter = 2;
+
+        while (
+            $modelClass::where('slug', $slug)
+                ->when($ignoreId !== null, fn ($q) => $q->where('id', '!=', $ignoreId))
+                ->exists()
+        ) {
+            $slug = "{$base}-{$counter}";
+            $counter++;
+        }
+
+        return $slug;
+    }
+}

@@ -48,7 +48,7 @@ class ServiceController extends Controller
             'is_active' => 'boolean',
         ]);
 
-        $validated['slug'] = Str::slug($validated['title']);
+        $validated['slug'] = generate_unique_slug(Service::class, $validated['title']);
         $validated['is_active'] = $request->has('is_active');
         $validated['order_index'] = $request->input('order_index', 0);
 
@@ -76,7 +76,7 @@ class ServiceController extends Controller
             'is_active' => 'boolean',
         ]);
 
-        $validated['slug'] = Str::slug($validated['title']);
+        $validated['slug'] = generate_unique_slug(Service::class, $validated['title'], $service->id);
         $validated['is_active'] = $request->has('is_active');
         $validated['order_index'] = $request->input('order_index', 0);
 

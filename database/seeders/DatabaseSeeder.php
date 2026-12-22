@@ -90,7 +90,7 @@ class DatabaseSeeder extends Seeder
             'theme_primary_color' => '#0e7490', // Cyan 700
             'theme_secondary_color' => '#0369a1', // Sky 700
             'theme_accent_color' => '#d97706', // Amber 600
-            'logo_url' => '/storage/logos/logo-square.png',
+            'logo_url' => '',
             'organization_chart_image' => '',
             'organization_display_mode' => 'members_only',
             'hero_banner_title' => 'Selamat Datang di Website LPPM STIKES Panti Waluya Malang',
@@ -183,7 +183,7 @@ class DatabaseSeeder extends Seeder
                 'type' => 'pengumuman',
                 'summary' => 'LPPM STIKES Panti Waluya Malang mengundang seluruh dosen tetap untuk mengajukan proposal Hibah Internal Penelitian dan Pengabdian kepada Masyarakat.',
                 'content' => '<p>Lembaga Penelitian dan Pengabdian kepada Masyarakat (LPPM) STIKES Panti Waluya Malang resmi membuka penerimaan proposal <strong>Hibah Internal Penelitian dan Pengabdian kepada Masyarakat Tahun Anggaran 2026</strong>.</p><p>Skema yang dibuka meliputi Penelitian Dasar Kesehatan, Penelitian Terapan Keperawatan & Farmasi Bahan Alam, Penelitian Rekam Medis Elektronik, serta Pengabdian kepada Masyarakat Berbasis Riset dan Desa Binaan. Panduan penyusunan proposal dan template dapat diunduh melalui menu Unduhan.</p>',
-                'thumbnail' => '/storage/galleries/penerimaan-penganugerahan-kampus.jpg',
+                'thumbnail' => null,
                 'is_featured' => true,
                 'is_published' => true,
                 'published_at' => now()->subDays(2),
@@ -200,7 +200,7 @@ class DatabaseSeeder extends Seeder
                 'type' => 'pengumuman',
                 'summary' => 'Informasi alur dan jadwal pengajuan protokol penelitian untuk mendapatkan surat lolos kaji etik (Ethical Clearance) dari KEPK STIKES Panti Waluya Malang.',
                 'content' => '<p>Komite Etik Penelitian Kesehatan (KEPK) di bawah naungan LPPM STIKES Panti Waluya Malang melayani telaah etik protokol penelitian bagi dosen, mahasiswa tugas akhir, maupun peneliti eksternal.</p><p>Pengajuan protokol kaji etik dilakukan setiap hari kerja dengan melampirkan formulir pengajuan, protokol penelitian, lembar informasi responden (PSP), serta informed consent. Informasi lengkap tersedia pada halaman <a href="/halaman/komite-etik-kepk">Komite Etik (KEPK)</a>.</p>',
-                'thumbnail' => '/storage/carousels/beranda-web-2.jpg',
+                'thumbnail' => null,
                 'is_featured' => true,
                 'is_published' => true,
                 'published_at' => now()->subDays(5),
@@ -217,7 +217,7 @@ class DatabaseSeeder extends Seeder
                 'type' => 'berita',
                 'summary' => 'Dosen dan mahasiswa lintas program studi berkolaborasi melaksanakan pengabdian masyarakat berupa pemeriksaan kesehatan gratis dan edukasi DAGUSIBU.',
                 'content' => '<p>Sebagai implementasi tridharma perguruan tinggi yang berkarakter kasih, tim dosen dan mahasiswa STIKES Panti Waluya Malang di bawah koordinasi LPPM melaksanakan program <strong>Pengabdian kepada Masyarakat</strong> di wilayah mitra Kota Malang.</p><p>Kegiatan meliputi pemeriksaan tekanan darah, kadar gula darah, konseling gizi lansia, edukasi penggunaan obat secara bijak (DAGUSIBU), serta pendampingan kader kesehatan setempat untuk pencegahan penyakit tidak menular.</p>',
-                'thumbnail' => '/storage/galleries/prestasi.jpg',
+                'thumbnail' => null,
                 'is_featured' => false,
                 'is_published' => true,
                 'published_at' => now()->subDays(9),
@@ -234,7 +234,7 @@ class DatabaseSeeder extends Seeder
                 'type' => 'berita',
                 'summary' => 'Sentra HKI LPPM terus mendorong hilirisasi luaran penelitian dosen dan mahasiswa melalui pendaftaran hak cipta modul, aplikasi, dan produk inovasi herbal.',
                 'content' => '<p>LPPM STIKES Panti Waluya Malang melalui Sentra HKI memberikan fasilitas pendampingan pendaftaran Hak Cipta atas karya tulis ilmiah, buku ajar, modul praktikum, video edukasi kesehatan, serta perangkat lunak sistem informasi kesehatan.</p><p>Selain itu, institusi juga menyediakan program insentif bagi dosen yang berhasil mempublikasikan artikel pada jurnal nasional terakreditasi SINTA maupun jurnal internasional bereputasi terindeks Scopus dan Web of Science.</p>',
-                'thumbnail' => '/storage/galleries/sertifikat-anugrah-ristekdikti18.jpg',
+                'thumbnail' => null,
                 'is_featured' => false,
                 'is_published' => true,
                 'published_at' => now()->subDays(14),
@@ -515,92 +515,18 @@ class DatabaseSeeder extends Seeder
             );
         }
 
-        // 9. LPPM Photo Galleries
-        $galleries = [
-            [
-                'title' => 'Gedung Kampus STIKES Panti Waluya Malang',
-                'category' => 'Fasilitas',
-                'image_path' => '/storage/galleries/gedung-skew.jpg',
-                'caption' => 'Kampus STIKES Panti Waluya Malang di Jalan Yulius Usman No. 62 Malang, lokasi Kantor LPPM dan Pusat Riset.',
-            ],
-            [
-                'title' => 'Penganugerahan Prestasi Kampus STIKES Panti Waluya Malang',
-                'category' => 'Prestasi',
-                'image_path' => '/storage/galleries/photo-penganugerahan-kampus.png',
-                'caption' => 'Apresiasi capaian kinerja tridharma perguruan tinggi termasuk bidang penelitian dan pengabdian masyarakat.',
-            ],
-            [
-                'title' => 'Piagam Penghargaan Kinerja Institusi',
-                'category' => 'Penghargaan',
-                'image_path' => '/storage/galleries/sertifikat-anugrah-ristekdikti18.jpg',
-                'caption' => 'Penghargaan kinerja perguruan tinggi yang mendorong produktivitas riset dan inovasi kesehatan.',
-            ],
-            [
-                'title' => 'Dokumentasi Prestasi Riset & Pengmas Civitas Akademika',
-                'category' => 'Kegiatan',
-                'image_path' => '/storage/galleries/prestasi.jpg',
-                'caption' => 'Kolaborasi dosen dan mahasiswa dalam kegiatan penelitian, diseminasi ilmiah, dan pengabdian masyarakat.',
-            ],
-        ];
+        // 9. LPPM Photo Galleries (cleared; upload LPPM photos via Admin Panel -> Galeri)
+        Gallery::truncate();
 
-        foreach ($galleries as $gal) {
-            Gallery::updateOrCreate(['title' => $gal['title']], $gal);
-        }
-
-        // 10. Carousel Banner Slides
-        $carousels = [
-            [
-                'title' => 'Pusat Riset Kesehatan & Inovasi Ilmiah',
-                'subtitle' => 'Mendorong penelitian berkualitas di bidang keperawatan, farmasi bahan alam, dan manajemen informasi kesehatan.',
-                'image_path' => '/storage/carousels/beranda-web-1.jpg',
-                'button_text' => 'Program Penelitian',
-                'button_link' => '/halaman/penelitian',
-                'order_index' => 1,
-                'show_overlay' => true,
-                'is_active' => true,
-            ],
-            [
-                'title' => 'Pengabdian kepada Masyarakat Berkarakter Kasih',
-                'subtitle' => 'Menerapkan hasil riset berbasis bukti ilmiah untuk pemberdayaan dan peningkatan derajat kesehatan masyarakat.',
-                'image_path' => '/storage/carousels/beranda-web-2.jpg',
-                'button_text' => 'Program Pengmas',
-                'button_link' => '/halaman/pengabdian-masyarakat',
-                'order_index' => 2,
-                'show_overlay' => true,
-                'is_active' => true,
-            ],
-            [
-                'title' => 'Komite Etik Penelitian Kesehatan (KEPK)',
-                'subtitle' => 'Layanan telaah etik protokol penelitian dan penerbitan Ethical Clearance secara profesional dan akuntabel.',
-                'image_path' => '/storage/carousels/beranda-web-3.jpg',
-                'button_text' => 'Layanan KEPK',
-                'button_link' => '/halaman/komite-etik-kepk',
-                'order_index' => 3,
-                'show_overlay' => true,
-                'is_active' => true,
-            ],
-            [
-                'title' => 'Sentra HKI & Publikasi Ilmiah Bereputasi',
-                'subtitle' => 'Fasilitasi pendaftaran hak cipta, paten, serta pendampingan publikasi jurnal SINTA dan Scopus.',
-                'image_path' => '/storage/carousels/beranda-web-4.jpg',
-                'button_text' => 'Lihat Layanan',
-                'button_link' => '/layanan',
-                'order_index' => 4,
-                'show_overlay' => true,
-                'is_active' => true,
-            ],
-        ];
-
-        foreach ($carousels as $c) {
-            Carousel::updateOrCreate(['order_index' => $c['order_index']], $c);
-        }
+        // 10. Carousel Banner Slides (cleared; uses default hero banner until LPPM banners are uploaded)
+        Carousel::truncate();
 
         // 11. Dynamic Pages for LPPM
         $pages = [
             [
                 'slug' => 'profil-lppm',
                 'title' => 'Profil LPPM',
-                'banner_image' => '/storage/carousels/beranda-web-1.jpg',
+                'banner_image' => null,
                 'order_index' => 1,
                 'is_published' => true,
                 'content' => '
@@ -623,7 +549,7 @@ class DatabaseSeeder extends Seeder
             [
                 'slug' => 'visi-misi',
                 'title' => 'Visi & Misi LPPM',
-                'banner_image' => '/storage/carousels/beranda-web-1.jpg',
+                'banner_image' => null,
                 'order_index' => 2,
                 'is_published' => true,
                 'content' => '
@@ -664,7 +590,7 @@ class DatabaseSeeder extends Seeder
             [
                 'slug' => 'tugas-fungsi',
                 'title' => 'Tugas & Fungsi LPPM',
-                'banner_image' => '/storage/carousels/beranda-web-2.jpg',
+                'banner_image' => null,
                 'order_index' => 3,
                 'is_published' => true,
                 'content' => '
@@ -698,7 +624,7 @@ class DatabaseSeeder extends Seeder
             [
                 'slug' => 'struktur-organisasi',
                 'title' => 'Struktur Organisasi LPPM',
-                'banner_image' => '/storage/carousels/beranda-web-1.jpg',
+                'banner_image' => null,
                 'order_index' => 4,
                 'is_published' => true,
                 'content' => '
@@ -748,7 +674,7 @@ class DatabaseSeeder extends Seeder
             [
                 'slug' => 'penelitian',
                 'title' => 'Bidang Penelitian & Hibah',
-                'banner_image' => '/storage/carousels/beranda-web-1.jpg',
+                'banner_image' => null,
                 'order_index' => 5,
                 'is_published' => true,
                 'content' => '
@@ -792,7 +718,7 @@ class DatabaseSeeder extends Seeder
             [
                 'slug' => 'pengabdian-masyarakat',
                 'title' => 'Bidang Pengabdian kepada Masyarakat',
-                'banner_image' => '/storage/carousels/beranda-web-2.jpg',
+                'banner_image' => null,
                 'order_index' => 6,
                 'is_published' => true,
                 'content' => '
@@ -829,7 +755,7 @@ class DatabaseSeeder extends Seeder
             [
                 'slug' => 'komite-etik-kepk',
                 'title' => 'Komite Etik Penelitian Kesehatan (KEPK)',
-                'banner_image' => '/storage/carousels/beranda-web-3.jpg',
+                'banner_image' => null,
                 'order_index' => 7,
                 'is_published' => true,
                 'content' => '
@@ -870,7 +796,7 @@ class DatabaseSeeder extends Seeder
             [
                 'slug' => 'sentra-hki-publikasi',
                 'title' => 'Sentra HKI & Publikasi Ilmiah',
-                'banner_image' => '/storage/carousels/beranda-web-4.jpg',
+                'banner_image' => null,
                 'order_index' => 8,
                 'is_published' => true,
                 'content' => '

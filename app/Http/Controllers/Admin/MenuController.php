@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\NavMenu;
 use App\Models\Page;
 use Illuminate\Http\Request;
+use Illuminate\Validation\Rule;
 
 class MenuController extends Controller
 {
@@ -94,7 +95,7 @@ class MenuController extends Controller
             'target' => 'required|in:_self,_blank',
             'order_index' => 'required|integer',
             'is_active' => 'nullable|boolean',
-            'parent_id' => 'nullable|exists:nav_menus,id',
+            'parent_id' => ['nullable', 'exists:nav_menus,id', Rule::notIn([$menu->id])],
         ]);
 
         $validated['is_active'] = $request->has('is_active') ? (bool)$request->is_active : false;
