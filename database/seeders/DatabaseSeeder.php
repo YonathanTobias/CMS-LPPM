@@ -518,8 +518,54 @@ class DatabaseSeeder extends Seeder
         // 9. LPPM Photo Galleries (cleared; upload LPPM photos via Admin Panel -> Galeri)
         Gallery::truncate();
 
-        // 10. Carousel Banner Slides (cleared; uses default hero banner until LPPM banners are uploaded)
+        // 10. Carousel Banner Slides (LPPM Custom Banners)
         Carousel::truncate();
+        $carousels = [
+            [
+                'title' => 'Pusat Riset Kesehatan & Inovasi Ilmiah',
+                'subtitle' => 'Mendorong penelitian berkualitas di bidang keperawatan, farmasi bahan alam, dan manajemen informasi kesehatan.',
+                'image_path' => '/storage/carousels/lppm-banner-1.svg',
+                'button_text' => 'Program Penelitian',
+                'button_link' => '/halaman/penelitian',
+                'order_index' => 1,
+                'show_overlay' => true,
+                'is_active' => true,
+            ],
+            [
+                'title' => 'Pengabdian kepada Masyarakat Berkarakter Kasih',
+                'subtitle' => 'Menerapkan hasil riset berbasis bukti ilmiah untuk pemberdayaan dan peningkatan derajat kesehatan masyarakat.',
+                'image_path' => '/storage/carousels/lppm-banner-2.svg',
+                'button_text' => 'Program Pengmas',
+                'button_link' => '/halaman/pengabdian-masyarakat',
+                'order_index' => 2,
+                'show_overlay' => true,
+                'is_active' => true,
+            ],
+            [
+                'title' => 'Komite Etik Penelitian Kesehatan (KEPK)',
+                'subtitle' => 'Layanan telaah etik protokol penelitian dan penerbitan Ethical Clearance secara profesional dan akuntabel.',
+                'image_path' => '/storage/carousels/lppm-banner-3.svg',
+                'button_text' => 'Layanan KEPK',
+                'button_link' => '/halaman/komite-etik-kepk',
+                'order_index' => 3,
+                'show_overlay' => true,
+                'is_active' => true,
+            ],
+            [
+                'title' => 'Sentra HKI & Publikasi Ilmiah Bereputasi',
+                'subtitle' => 'Fasilitasi pendaftaran hak cipta, paten, serta pendampingan publikasi jurnal SINTA dan Scopus.',
+                'image_path' => '/storage/carousels/lppm-banner-4.svg',
+                'button_text' => 'Lihat Layanan',
+                'button_link' => '/layanan',
+                'order_index' => 4,
+                'show_overlay' => true,
+                'is_active' => true,
+            ],
+        ];
+
+        foreach ($carousels as $c) {
+            Carousel::updateOrCreate(['order_index' => $c['order_index']], $c);
+        }
 
         // 11. Dynamic Pages for LPPM
         $pages = [
