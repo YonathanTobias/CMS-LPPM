@@ -524,7 +524,7 @@ class DatabaseSeeder extends Seeder
             [
                 'title' => 'Pusat Riset Kesehatan & Inovasi Ilmiah',
                 'subtitle' => 'Mendorong penelitian berkualitas di bidang keperawatan, farmasi bahan alam, dan manajemen informasi kesehatan.',
-                'image_path' => '/storage/carousels/lppm-banner-1.svg',
+                'image_path' => '/storage/carousels/lppm-banner-1.webp',
                 'button_text' => 'Program Penelitian',
                 'button_link' => '/halaman/penelitian',
                 'order_index' => 1,
@@ -534,7 +534,7 @@ class DatabaseSeeder extends Seeder
             [
                 'title' => 'Pengabdian kepada Masyarakat Berkarakter Kasih',
                 'subtitle' => 'Menerapkan hasil riset berbasis bukti ilmiah untuk pemberdayaan dan peningkatan derajat kesehatan masyarakat.',
-                'image_path' => '/storage/carousels/lppm-banner-2.svg',
+                'image_path' => '/storage/carousels/lppm-banner-2.webp',
                 'button_text' => 'Program Pengmas',
                 'button_link' => '/halaman/pengabdian-masyarakat',
                 'order_index' => 2,
@@ -544,7 +544,7 @@ class DatabaseSeeder extends Seeder
             [
                 'title' => 'Komite Etik Penelitian Kesehatan (KEPK)',
                 'subtitle' => 'Layanan telaah etik protokol penelitian dan penerbitan Ethical Clearance secara profesional dan akuntabel.',
-                'image_path' => '/storage/carousels/lppm-banner-3.svg',
+                'image_path' => '/storage/carousels/lppm-banner-3.webp',
                 'button_text' => 'Layanan KEPK',
                 'button_link' => '/halaman/komite-etik-kepk',
                 'order_index' => 3,
@@ -554,7 +554,7 @@ class DatabaseSeeder extends Seeder
             [
                 'title' => 'Sentra HKI & Publikasi Ilmiah Bereputasi',
                 'subtitle' => 'Fasilitasi pendaftaran hak cipta, paten, serta pendampingan publikasi jurnal SINTA dan Scopus.',
-                'image_path' => '/storage/carousels/lppm-banner-4.svg',
+                'image_path' => '/storage/carousels/lppm-banner-4.webp',
                 'button_text' => 'Lihat Layanan',
                 'button_link' => '/layanan',
                 'order_index' => 4,
