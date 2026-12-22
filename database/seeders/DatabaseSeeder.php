@@ -20,12 +20,12 @@ use Illuminate\Support\Facades\Hash;
 class DatabaseSeeder extends Seeder
 {
     /**
-     * Seed the application's database for LPMI (Lembaga Penjaminan Mutu Internal) STIKES Panti Waluya Malang.
+     * Seed the application's database for LPPM (Lembaga Penelitian dan Pengabdian kepada Masyarakat) STIKES Panti Waluya Malang.
      */
     public function run(): void
     {
         // 1. Create Super Admin and Division Admins
-        $superAdmin = User::updateOrCreate(
+        User::updateOrCreate(
             ['email' => 'it@pantiwaluya.ac.id'],
             [
                 'name' => 'Super Admin (IT)',
@@ -35,22 +35,11 @@ class DatabaseSeeder extends Seeder
             ]
         );
 
-        $divisionAdmin = User::updateOrCreate(
-            ['email' => 'lpmi@pantiwaluya.ac.id'],
-            [
-                'name' => 'Admin LPMI',
-                'role' => 'division_admin',
-                'password' => Hash::make('password123'),
-                'email_verified_at' => now(),
-            ]
-        );
-
-        // Aliases for compatibility
         User::updateOrCreate(
-            ['email' => 'kemahasiswaan@pantiwaluya.ac.id'],
+            ['email' => 'lppm@pantiwaluya.ac.id'],
             [
-                'name' => 'Admin Divisi (LPMI)',
-                'role' => 'super_admin',
+                'name' => 'Admin LPPM',
+                'role' => 'division_admin',
                 'password' => Hash::make('password123'),
                 'email_verified_at' => now(),
             ]
@@ -59,7 +48,7 @@ class DatabaseSeeder extends Seeder
         User::updateOrCreate(
             ['email' => 'divisi@pantiwaluya.ac.id'],
             [
-                'name' => 'Admin Divisi',
+                'name' => 'Admin Divisi (LPPM)',
                 'role' => 'super_admin',
                 'password' => Hash::make('password123'),
                 'email_verified_at' => now(),
@@ -79,65 +68,74 @@ class DatabaseSeeder extends Seeder
         User::updateOrCreate(
             ['email' => 'berita@pantiwaluya.ac.id'],
             [
-                'name' => 'Admin Konten LPMI',
+                'name' => 'Admin Konten LPPM',
                 'role' => 'admin',
                 'password' => Hash::make('password123'),
                 'email_verified_at' => now(),
             ]
         );
 
-        // 2. LPMI Division Settings (Matched to spmi.stikespantiwaluya.ac.id)
+        // 2. LPPM Division Settings
         $defaultSettings = [
             // Identitas Divisi
-            'division_name' => 'Lembaga Penjaminan Mutu Internal (LPMI)',
-            'division_short_name' => 'LPMI STIKES Panti Waluya Malang',
-            'division_acronym' => 'LPMI',
-            'division_tagline' => 'Menjamin dan Meningkatkan Mutu Pendidikan Tinggi Secara Berkelanjutan',
+            'division_type' => 'lembaga',
+            'division_name' => 'Lembaga Penelitian dan Pengabdian kepada Masyarakat (LPPM)',
+            'division_short_name' => 'LPPM STIKES Panti Waluya Malang',
+            'division_acronym' => 'LPPM',
+            'division_tagline' => 'Mendorong Riset Kesehatan Inovatif & Pengabdian Masyarakat Berkarakter Kasih',
             'parent_institution' => 'STIKES Panti Waluya Malang',
-            'division_icon' => 'fa-solid fa-award',
-            
+            'division_icon' => 'fa-solid fa-microscope',
+
             // Visual & Branding
-            'theme_primary_color' => '#1e3a8a', // Deep Navy Blue (matching LPMI branding)
-            'theme_secondary_color' => '#0284c7', // Sky-600
-            'theme_accent_color' => '#d97706', // Amber-600
-            'logo_url' => '/storage/logos/cropped-LPMI.png',
-            'organization_chart_image' => '/storage/organization/struktur-organisasi-lpmi.jpg',
-            'organization_display_mode' => 'both',
-            'hero_banner_title' => 'Selamat Datang di Website LPMI STIKES Panti Waluya Malang',
-            'hero_banner_subtitle' => 'Lembaga Penjaminan Mutu Internal (LPMI) merupakan unit kerja yang bertugas merancang, melaksanakan, mengendalikan, dan mengembangkan sistem penjaminan mutu di perguruan tinggi secara berkelanjutan dengan siklus PPEPP.',
+            'theme_primary_color' => '#0e7490', // Cyan 700
+            'theme_secondary_color' => '#0369a1', // Sky 700
+            'theme_accent_color' => '#d97706', // Amber 600
+            'logo_url' => '/storage/logos/logo-square.png',
+            'organization_chart_image' => '',
+            'organization_display_mode' => 'members_only',
+            'hero_banner_title' => 'Selamat Datang di Website LPPM STIKES Panti Waluya Malang',
+            'hero_banner_subtitle' => 'Pusat koordinasi penelitian kesehatan, pengabdian kepada masyarakat, Komite Etik Penelitian Kesehatan (KEPK), Sentra HKI, dan publikasi ilmiah bereputasi.',
 
             // Tentang & Visi Misi
-            'about_title' => 'Tentang LPMI STIKes Panti Waluya Malang',
-            'about_description' => 'Lembaga Penjaminan Mutu Internal STIKes Panti Waluya Malang merupakan unit kerja yang ada di STIKes Panti Waluya Malang. LPMI SPWM bekerja dan bertanggungjawab kepada Ketua STIKes Panti Waluya Malang dalam melaksanakan tugasnya untuk mengkoordinir, memfasilitasi dan menggerakkan proses perencanaan, pelaksanaan, koordinasi, pengendalian, dan mengembangkan sistem penjaminan mutu di perguruan tinggi.',
-            'vision' => 'Menjamin dan meningkatkan mutu Perguruan Tinggi secara berkelanjutan berdasar pada pemenuhan Standar Pendidikan Tinggi (Standar Dikti) serta pengakuan akreditasi nasional dan internasional guna mewujudkan visi STIKes Panti Waluya Malang.',
-            'mission' => "1. Menyelenggarakan penetapan standar mutu berdasar pada kebutuhan pelanggan dan pengembangan institusi.\n2. Menyelenggarakan pelaksanaan standar mutu berdasar pada kebutuhan pelanggan dan pengembangan institusi.\n3. Menyelenggarakan evaluasi pelaksanaan standar mutu berdasar pada kebutuhan pelanggan dan pengembangan institusi.\n4. Menyelenggarakan pengendalian pelaksanaan standar mutu berdasar pada hasil evaluasi pelaksanaan standar, kebutuhan pelanggan dan pengembangan institusi.\n5. Menyelenggarakan peningkatan mutu berdasar pada hasil evaluasi pelaksanaan standar, kebutuhan pelanggan dan pengembangan institusi.",
-            
+            'about_title' => 'Tentang LPPM STIKES Panti Waluya Malang',
+            'about_description' => 'Lembaga Penelitian dan Pengabdian kepada Masyarakat (LPPM) STIKES Panti Waluya Malang merupakan unit kerja yang bertugas merencanakan, mengoordinasikan, memfasilitasi, memantau, dan mengevaluasi pelaksanaan kegiatan penelitian serta pengabdian kepada masyarakat. LPPM juga menaungi Komite Etik Penelitian Kesehatan (KEPK), Sentra Hak Kekayaan Intelektual (HKI), dan pengelolaan jurnal ilmiah institusi.',
+            'vision' => 'Menjadi pusat penelitian kesehatan dan pengabdian kepada masyarakat yang unggul, inovatif, berbasis bukti ilmiah, dan berkarakter kasih di tingkat nasional maupun internasional pada tahun 2030.',
+            'mission' => "1. Menyelenggarakan penelitian kesehatan yang berkualitas, etis, dan berorientasi pada inovasi klinis, keperawatan, farmasi bahan alam, serta manajemen informasi kesehatan.\n2. Melaksanakan pengabdian kepada masyarakat berbasis hasil penelitian (evidence-based) untuk meningkatkan derajat kesehatan masyarakat.\n3. Memfasilitasi publikasi ilmiah pada jurnal nasional terakreditasi SINTA, jurnal internasional bereputasi (Scopus/WoS), serta perolehan Hak Kekayaan Intelektual (HKI).\n4. Menyelenggarakan layanan kaji etik penelitian kesehatan melalui Komite Etik Penelitian Kesehatan (KEPK) secara profesional dan akuntabel.\n5. Memperluas jejaring kemitraan riset dan pengabdian dengan rumah sakit, fasilitas kesehatan, pemerintah daerah, industri, dan perguruan tinggi mitra.",
+
             // Kontak & Lokasi
-            'contact_email' => 'info@stikespantiwaluya.ac.id',
+            'contact_email' => 'lppm@pantiwaluya.ac.id',
             'contact_phone' => '0341-369003',
             'contact_whatsapp' => '6281234567890',
             'enable_whatsapp_floating' => '1',
-            'whatsapp_floating_message' => 'Halo LPMI STIKES Panti Waluya, saya ingin bertanya terkait penjaminan mutu, survei, atau akreditasi.',
-            'contact_room' => 'Kantor LPMI, Gedung Rektorat STIKES Panti Waluya Malang',
+            'whatsapp_floating_message' => 'Halo LPPM STIKES Panti Waluya Malang, saya ingin berkonsultasi terkait hibah penelitian, pengabdian masyarakat, kaji etik (KEPK), atau HKI.',
+            'contact_room' => 'Kantor LPPM, Gedung Rektorat Lt. 2 STIKES Panti Waluya Malang',
             'contact_address' => 'Jalan Yulius Usman No. 62, Kasin, Kec. Klojen, Kota Malang, Jawa Timur 65117',
-            'operating_hours' => 'Senin - Jumat: 06:00 – 18:00 WIB',
+            'operating_hours' => 'Senin - Jumat: 07:30 – 16:00 WIB',
             'google_maps_embed' => 'https://maps.google.com/maps?q=akper%20panti%20waluya&t=m&z=17&output=embed&iwloc=near',
 
             // Media Sosial & Website
             'social_instagram' => 'https://instagram.com/stikespantiwaluyamalang',
             'social_facebook' => 'https://facebook.com/stikespantiwaluyamalang',
             'social_youtube' => 'https://youtube.com/@stikespantiwaluya',
-            'social_website' => 'https://spmi.stikespantiwaluya.ac.id',
+            'social_website' => 'https://lppm.stikespantiwaluya.ac.id',
+
+            // Box Informasi Beranda
+            'info_box_title' => 'Layanan Riset, KEPK & HKI Terpadu',
+            'info_box_description' => 'Akses panduan pengajuan hibah internal & eksternal, permohonan kaji etik penelitian (Ethical Clearance), pendaftaran HKI, dan insentif publikasi ilmiah bagi dosen serta mahasiswa.',
+            'info_box_btn1_text' => 'Layanan LPPM',
+            'info_box_btn1_url' => '/layanan',
+            'info_box_btn2_text' => 'Hubungi LPPM',
+            'info_box_btn2_url' => '/kontak',
 
             // Statistik Beranda
-            'stat_1_number' => '100%',
-            'stat_1_label' => 'Siklus PPEPP Berjalan',
-            'stat_2_number' => '5',
-            'stat_2_label' => 'Program Studi Terakreditasi',
-            'stat_3_number' => '24+',
-            'stat_3_label' => 'Standar Mutu SPMI Ditetapkan',
-            'stat_4_number' => 'Baik Sekali',
-            'stat_4_label' => 'Akreditasi BAN-PT & LAM-PTKes',
+            'stat_1_number' => '135+',
+            'stat_1_label' => 'Publikasi Ilmiah SINTA & Scopus',
+            'stat_2_number' => '50+',
+            'stat_2_label' => 'Program Pengmas Terlaksana',
+            'stat_3_number' => '30+',
+            'stat_3_label' => 'HKI & Paten Terdaftar',
+            'stat_4_number' => '22',
+            'stat_4_label' => 'Mitra Kerjasama Riset',
         ];
 
         foreach ($defaultSettings as $key => $value) {
@@ -145,253 +143,248 @@ class DatabaseSeeder extends Seeder
         }
 
         // 3. Categories (Dokumen & Post)
-        $catSpmi = Category::updateOrCreate(
-            ['slug' => 'dokumen-spmi'],
-            ['name' => 'Dokumen SPMI', 'type' => 'document', 'description' => 'Kebijakan, manual, standar mutu, dan SOP SPMI']
+        $catPenelitian = Category::updateOrCreate(
+            ['slug' => 'dokumen-penelitian'],
+            ['name' => 'Panduan & Dokumen Penelitian', 'type' => 'document', 'description' => 'RIP, buku panduan penelitian, SOP, dan template proposal/laporan penelitian']
         );
-        $catAmi = Category::updateOrCreate(
-            ['slug' => 'laporan-ami'],
-            ['name' => 'Audit Mutu Internal (AMI)', 'type' => 'document', 'description' => 'Laporan audit mutu internal per program studi']
+        $catPengmas = Category::updateOrCreate(
+            ['slug' => 'dokumen-pengmas'],
+            ['name' => 'Panduan Pengabdian Masyarakat', 'type' => 'document', 'description' => 'Renstra Pengmas, panduan hibah pengabdian, dan format pelaporan']
         );
-        $catMonev = Category::updateOrCreate(
-            ['slug' => 'laporan-monev'],
-            ['name' => 'Monitoring & Evaluasi', 'type' => 'document', 'description' => 'Laporan monitoring, evaluasi, dan RTM']
+        $catKepk = Category::updateOrCreate(
+            ['slug' => 'dokumen-kepk'],
+            ['name' => 'Komite Etik Penelitian (KEPK)', 'type' => 'document', 'description' => 'Pedoman operasional baku (POB), formulir kaji etik, dan surat kelayakan etik']
         );
-        $catSurvei = Category::updateOrCreate(
-            ['slug' => 'laporan-survei'],
-            ['name' => 'Laporan Survei Kepuasan', 'type' => 'document', 'description' => 'Hasil survei kepuasan dosen, mahasiswa, tendik, dan stakeholder']
+        $catHki = Category::updateOrCreate(
+            ['slug' => 'dokumen-hki-publikasi'],
+            ['name' => 'Sentra HKI & Publikasi', 'type' => 'document', 'description' => 'Panduan pendaftaran hak cipta, paten, dan pedoman insentif publikasi ilmiah']
         );
-        $catAkred = Category::updateOrCreate(
-            ['slug' => 'akreditasi-regulasi'],
-            ['name' => 'Akreditasi & Regulasi', 'type' => 'document', 'description' => 'Sertifikat akreditasi BAN-PT / LAM-PTKes dan regulasi nasional']
-        );
-
-        $catBeritaMutu = Category::updateOrCreate(
-            ['slug' => 'berita-mutu'],
-            ['name' => 'Berita & Kegiatan Mutu', 'type' => 'post', 'description' => 'Kegiatan audit, evaluasi, akreditasi, dan workshop mutu']
-        );
-        $catPengumumanMutu = Category::updateOrCreate(
-            ['slug' => 'pengumuman-mutu'],
-            ['name' => 'Pengumuman LPMI', 'type' => 'post', 'description' => 'Pengumuman jadwal AMI, pengisian survei, dan rapat tinjauan manajemen']
+        $catLaporan = Category::updateOrCreate(
+            ['slug' => 'laporan-kinerja-lppm'],
+            ['name' => 'Laporan Kinerja & Regulasi LPPM', 'type' => 'document', 'description' => 'Laporan tahunan kinerja riset, pengmas, dan regulasi terkait']
         );
 
-        // 4. Sample Posts (Berita & Pengumuman LPMI)
+        $catBeritaRiset = Category::updateOrCreate(
+            ['slug' => 'berita-riset-pengmas'],
+            ['name' => 'Berita Riset & Pengmas', 'type' => 'post', 'description' => 'Kabar kegiatan penelitian dosen-mahasiswa, pengabdian masyarakat, dan diseminasi hasil']
+        );
+        $catPengumumanLppm = Category::updateOrCreate(
+            ['slug' => 'pengumuman-lppm'],
+            ['name' => 'Pengumuman Hibah & LPPM', 'type' => 'post', 'description' => 'Pengumuman pembukaan hibah, jadwal KEPK, insentif jurnal, dan workshop']
+        );
+
+        // 4. Sample Posts (Berita & Pengumuman LPPM)
         Post::updateOrCreate(
-            ['slug' => 'pelaksanaan-audit-mutu-internal-ami-siklus-tahunan-stikes-panti-waluya-malang'],
+            ['slug' => 'pembukaan-penerimaan-proposal-hibah-internal-penelitian-dan-pengmas-2026'],
             [
-                'title' => 'Pelaksanaan Audit Mutu Internal (AMI) Siklus Tahunan STIKES Panti Waluya Malang',
-                'category_id' => $catBeritaMutu->id,
+                'title' => 'Pembukaan Penerimaan Proposal Hibah Internal Penelitian dan Pengabdian Masyarakat Tahun 2026',
+                'category_id' => $catPengumumanLppm->id,
                 'user_id' => $admin->id,
-                'type' => 'berita',
-                'summary' => 'LPMI menggelar rangkaian audit mutu internal secara menyeluruh pada seluruh program studi dan unit kerja guna menjamin ketercapaian standar institusi.',
-                'content' => '<p>Lembaga Penjaminan Mutu Internal (LPMI) STIKES Panti Waluya Malang melaksanakan kegiatan <strong>Audit Mutu Internal (AMI)</strong> sebagai wujud pelaksanaan siklus Evaluasi dan Pengendalian dalam sistem penjaminan mutu PPEPP.</p><p>Audit dilaksanakan oleh auditor internal bersertifikat yang memeriksa kesesuaian dokumen, proses pembelajaran, sarana prasarana, serta capaian Indikator Kinerja Utama (IKU) dan Indikator Kinerja Tambahan (IKT). Hasil audit dituangkan dalam Laporan Audit Mutu Internal untuk dibahas bersama pimpinan dalam Rapat Tinjauan Manajemen (RTM).</p>',
+                'type' => 'pengumuman',
+                'summary' => 'LPPM STIKES Panti Waluya Malang mengundang seluruh dosen tetap untuk mengajukan proposal Hibah Internal Penelitian dan Pengabdian kepada Masyarakat.',
+                'content' => '<p>Lembaga Penelitian dan Pengabdian kepada Masyarakat (LPPM) STIKES Panti Waluya Malang resmi membuka penerimaan proposal <strong>Hibah Internal Penelitian dan Pengabdian kepada Masyarakat Tahun Anggaran 2026</strong>.</p><p>Skema yang dibuka meliputi Penelitian Dasar Kesehatan, Penelitian Terapan Keperawatan & Farmasi Bahan Alam, Penelitian Rekam Medis Elektronik, serta Pengabdian kepada Masyarakat Berbasis Riset dan Desa Binaan. Panduan penyusunan proposal dan template dapat diunduh melalui menu Unduhan.</p>',
                 'thumbnail' => '/storage/galleries/penerimaan-penganugerahan-kampus.jpg',
                 'is_featured' => true,
                 'is_published' => true,
                 'published_at' => now()->subDays(2),
-                'views_count' => 342,
+                'views_count' => 418,
             ]
         );
 
         Post::updateOrCreate(
-            ['slug' => 'pengisian-survei-kepuasan-layanan-civitas-akademika-semester-genap'],
+            ['slug' => 'jadwal-pengajuan-kaji-etik-penelitian-kesehatan-kepk-semester-genap'],
             [
-                'title' => 'Pengisian Survei Kepuasan Layanan Civitas Akademika Semester Genap',
-                'category_id' => $catPengumumanMutu->id,
+                'title' => 'Jadwal Pengajuan Kaji Etik Penelitian Kesehatan (Ethical Clearance) KEPK Semester Genap',
+                'category_id' => $catPengumumanLppm->id,
                 'user_id' => $admin->id,
                 'type' => 'pengumuman',
-                'summary' => 'LPMI mengundang seluruh dosen, tenaga kependidikan, dan mahasiswa untuk berpartisipasi aktif dalam pengisian survei kepuasan layanan kampus.',
-                'content' => '<p>Dalam rangka peningkatan kualitas mutu pelayanan akademik dan non-akademik di lingkungan STIKES Panti Waluya Malang, LPMI membuka <strong>Survei Kepuasan Civitas Akademika</strong>.</p><p>Kuesioner dapat diakses secara daring melalui menu Layanan > Survey Kepuasan di website resmi LPMI. Partisipasi dan masukan objektif dari seluruh civitas akademika sangat berharga dalam mewujudkan perbaikan berkelanjutan (continuous quality improvement).</p>',
-                'thumbnail' => '/storage/galleries/banner-lpmi.png',
+                'summary' => 'Informasi alur dan jadwal pengajuan protokol penelitian untuk mendapatkan surat lolos kaji etik (Ethical Clearance) dari KEPK STIKES Panti Waluya Malang.',
+                'content' => '<p>Komite Etik Penelitian Kesehatan (KEPK) di bawah naungan LPPM STIKES Panti Waluya Malang melayani telaah etik protokol penelitian bagi dosen, mahasiswa tugas akhir, maupun peneliti eksternal.</p><p>Pengajuan protokol kaji etik dilakukan setiap hari kerja dengan melampirkan formulir pengajuan, protokol penelitian, lembar informasi responden (PSP), serta informed consent. Informasi lengkap tersedia pada halaman <a href="/halaman/komite-etik-kepk">Komite Etik (KEPK)</a>.</p>',
+                'thumbnail' => '/storage/carousels/beranda-web-2.jpg',
                 'is_featured' => true,
                 'is_published' => true,
                 'published_at' => now()->subDays(5),
-                'views_count' => 512,
+                'views_count' => 524,
             ]
         );
 
         Post::updateOrCreate(
-            ['slug' => 'penganugerahan-prestasi-akreditasi-institusi-dan-program-studi-stikes-panti-waluya-malang'],
+            ['slug' => 'pengabdian-masyarakat-edukasi-kesehatan-dan-skrining-penyakit-degeneratif'],
             [
-                'title' => 'Pencapaian Akreditasi Unggul & Baik Sekali Institusi dan Seluruh Program Studi',
-                'category_id' => $catBeritaMutu->id,
+                'title' => 'Tim Pengmas STIKES Panti Waluya Malang Gelar Edukasi Kesehatan & Skrining Penyakit Degeneratif',
+                'category_id' => $catBeritaRiset->id,
                 'user_id' => $admin->id,
                 'type' => 'berita',
-                'summary' => 'STIKES Panti Waluya Malang berhasil mempertahankan status akreditasi dengan predikat membanggakan dari BAN-PT dan LAM-PTKes.',
-                'content' => '<p>Melalui kerja keras dan komitmen bersama seluruh civitas akademika di bawah pendampingan penjaminan mutu LPMI, STIKES Panti Waluya Malang berhasil meraih pencapaian akreditasi membanggakan dari Badan Akreditasi Nasional Perguruan Tinggi (BAN-PT) serta Lembaga Akreditasi Mandiri Pendidikan Tinggi Kesehatan (LAM-PTKes).</p><p>Sertifikat akreditasi resmi dapat diakses dan diunduh oleh civitas akademika serta masyarakat melalui halaman Akreditasi & Regulasi di website LPMI.</p>',
-                'thumbnail' => '/storage/akreditasi/sertifikat-akreditasi-ban-pt-2025.jpg',
+                'summary' => 'Dosen dan mahasiswa lintas program studi berkolaborasi melaksanakan pengabdian masyarakat berupa pemeriksaan kesehatan gratis dan edukasi DAGUSIBU.',
+                'content' => '<p>Sebagai implementasi tridharma perguruan tinggi yang berkarakter kasih, tim dosen dan mahasiswa STIKES Panti Waluya Malang di bawah koordinasi LPPM melaksanakan program <strong>Pengabdian kepada Masyarakat</strong> di wilayah mitra Kota Malang.</p><p>Kegiatan meliputi pemeriksaan tekanan darah, kadar gula darah, konseling gizi lansia, edukasi penggunaan obat secara bijak (DAGUSIBU), serta pendampingan kader kesehatan setempat untuk pencegahan penyakit tidak menular.</p>',
+                'thumbnail' => '/storage/galleries/prestasi.jpg',
                 'is_featured' => false,
                 'is_published' => true,
-                'published_at' => now()->subDays(10),
-                'views_count' => 789,
+                'published_at' => now()->subDays(9),
+                'views_count' => 365,
             ]
         );
 
-        // 5. LPMI Services (Layanan Mutu)
-        Service::updateOrCreate(
-            ['slug' => 'pengaduan-mutu'],
+        Post::updateOrCreate(
+            ['slug' => 'fasilitasi-pendaftaran-hki-dan-insentif-publikasi-jurnal-sinta-scopus'],
             [
-                'title' => 'Layanan Pengaduan Mutu',
-                'icon' => 'fa-solid fa-bullhorn',
-                'summary' => 'Fasilitas penyampaian masukan, keluhan, dan saran konstruktif terkait mutu layanan akademik maupun non-akademik.',
-                'description' => 'LPMI menyediakan kanal pengaduan mutu daring yang aman, transparan, dan terpercaya bagi mahasiswa, dosen, tenaga kependidikan, serta masyarakat untuk menyampaikan keluhan terkait standar pelayanan STIKES Panti Waluya Malang.',
-                'requirements' => "1. Identitas pelapor atau anonim yang bertanggung jawab\n2. Uraian lengkap kejadian / ketidaksesuaian standar mutu\n3. Bukti pendukung (dokumen/foto jika ada)",
-                'procedure' => "1. Klik tautan formulir Pengaduan Mutu daring.\n2. Isi form pengaduan secara lengkap.\n3. Tim LPMI melakukan verifikasi dan investigasi awal.\n4. Pembahasan bersama unit terkait untuk langkah perbaikan.\n5. Umpan balik hasil tindak lanjut disampaikan kepada pelapor.",
-                'download_form_link' => 'https://forms.gle/Dy9w93G3cTWnuaFL7',
+                'title' => 'Fasilitasi Pendaftaran Hak Cipta (HKI) dan Insentif Publikasi Jurnal Terakreditasi SINTA & Scopus',
+                'category_id' => $catBeritaRiset->id,
+                'user_id' => $admin->id,
+                'type' => 'berita',
+                'summary' => 'Sentra HKI LPPM terus mendorong hilirisasi luaran penelitian dosen dan mahasiswa melalui pendaftaran hak cipta modul, aplikasi, dan produk inovasi herbal.',
+                'content' => '<p>LPPM STIKES Panti Waluya Malang melalui Sentra HKI memberikan fasilitas pendampingan pendaftaran Hak Cipta atas karya tulis ilmiah, buku ajar, modul praktikum, video edukasi kesehatan, serta perangkat lunak sistem informasi kesehatan.</p><p>Selain itu, institusi juga menyediakan program insentif bagi dosen yang berhasil mempublikasikan artikel pada jurnal nasional terakreditasi SINTA maupun jurnal internasional bereputasi terindeks Scopus dan Web of Science.</p>',
+                'thumbnail' => '/storage/galleries/sertifikat-anugrah-ristekdikti18.jpg',
+                'is_featured' => false,
+                'is_published' => true,
+                'published_at' => now()->subDays(14),
+                'views_count' => 290,
+            ]
+        );
+
+        // 5. LPPM Services (Layanan Penelitian, Pengmas, KEPK & HKI)
+        Service::updateOrCreate(
+            ['slug' => 'pengajuan-hibah-penelitian'],
+            [
+                'title' => 'Pengajuan Hibah Penelitian',
+                'icon' => 'fa-solid fa-flask',
+                'summary' => 'Fasilitasi pengusulan, review, monitoring, dan pelaporan hibah penelitian internal institusi maupun hibah eksternal (BIMA/DRTPM).',
+                'description' => 'LPPM mengelola siklus pendanaan penelitian mulai dari sosialisasi skema hibah, klinik penyusunan proposal, seleksi reviewer internal, penandatanganan kontrak penelitian, monitoring kemajuan, hingga diseminasi luaran.',
+                'requirements' => "1. Dosen tetap ber-NIDN / NIDK STIKES Panti Waluya Malang\n2. Proposal sesuai template Panduan Penelitian terbaru\n3. Melibatkan mahasiswa sebagai anggota tim peneliti\n4. Bebas tanggungan laporan penelitian periode sebelumnya",
+                'procedure' => "1. Unduh panduan dan template proposal penelitian.\n2. Unggah proposal pada portal/formulir pengajuan LPPM.\n3. Proses desk evaluation dan seminar proposal oleh reviewer.\n4. Penetapan penerima hibah dan penandatanganan kontrak.\n5. Pelaksanaan riset, monev kemajuan, dan unggah laporan akhir beserta luaran.",
+                'download_form_link' => '/halaman/penelitian',
                 'order_index' => 1,
                 'is_active' => true,
             ]
         );
 
         Service::updateOrCreate(
-            ['slug' => 'pengajuan-dokumen-mutu'],
+            ['slug' => 'pengajuan-pengabdian-masyarakat'],
             [
-                'title' => 'Pengajuan & Revisi Dokumen Mutu',
-                'icon' => 'fa-solid fa-file-signature',
-                'summary' => 'Layanan pengusulan standar baru, revisi SOP, formulir mutu, dan pedoman kerja bagi seluruh unit kerja.',
-                'description' => 'Memfasilitasi program studi dan unit kerja dalam menyusun, mengajukan pengesahan, maupun memperbarui Standar Operasional Prosedur (SOP), Formulir Mutu, dan Manual Kerja agar selaras dengan regulasi terbaru.',
-                'requirements' => "1. Draf dokumen mutu yang diajukan\n2. Lembar justifikasi / latar belakang perubahan standar\n3. Persetujuan pimpinan unit pemohon",
-                'procedure' => "1. Pengusul mengisi formulir Pengajuan Dokumen Mutu.\n2. Tim Koordinator Pengembangan Dokumen Mutu LPMI mereviu draf.\n3. Rapat sinkronisasi dan uji kelayakan dokumen.\n4. Penomoran dan pengesahan resmi dokumen mutu oleh pimpinan institusi.",
-                'download_form_link' => 'https://forms.gle/xgxqBtrso39iddj16',
+                'title' => 'Pengajuan Pengabdian Masyarakat',
+                'icon' => 'fa-solid fa-hands-holding-circle',
+                'summary' => 'Layanan pengusulan program pengabdian masyarakat berbasis hasil riset, kemitraan desa binaan, dan pemberdayaan komunitas.',
+                'description' => 'Memfasilitasi dosen dan mahasiswa dalam merancang dan melaksanakan program pengabdian kepada masyarakat yang berdampak nyata bagi peningkatan kesehatan dan kesejahteraan mitra sasaran.',
+                'requirements' => "1. Proposal pengabdian masyarakat sesuai format LPPM\n2. Surat kesediaan mitra / lokasi sasaran pengabdian\n3. Rencana luaran wajib (artikel pengmas/berita media/HKI)",
+                'procedure' => "1. Koordinasi rencana kegiatan bersama mitra sasaran.\n2. Penyusunan dan pengajuan proposal pengmas ke LPPM.\n3. Review kelayakan program dan anggaran.\n4. Pelaksanaan kegiatan di lapangan bersama mahasiswa.\n5. Pelaporan akhir, dokumentasi, dan publikasi luaran.",
+                'download_form_link' => '/halaman/pengabdian-masyarakat',
                 'order_index' => 2,
                 'is_active' => true,
             ]
         );
 
         Service::updateOrCreate(
-            ['slug' => 'audit-mutu-internal-ami'],
+            ['slug' => 'layanan-kaji-etik-kepk'],
             [
-                'title' => 'Audit Mutu Internal (AMI)',
-                'icon' => 'fa-solid fa-clipboard-check',
-                'summary' => 'Penyelenggaraan audit mutu akademik dan non-akademik secara berkala berbasis instrumen standar SN-Dikti.',
-                'description' => 'Audit Mutu Internal adalah pemeriksaan berkala yang dilakukan secara objektif dan sistematis untuk memverifikasi apakah seluruh aktivitas tridharma dan tata kelola perguruan tinggi telah memenuhi standar mutu yang ditetapkan.',
-                'requirements' => "1. Laporan Evaluasi Diri (LED) program studi / unit kerja\n2. Dokumen portofolio capaian standar mutu periode berjalan",
-                'procedure' => "1. Penetapan jadwal dan penugasan tim auditor internal.\n2. Desk evaluation dokumen mutu auditee.\n3. Visitasi lapangan dan wawancara klarifikasi.\n4. Penandatanganan berita acara dan penyampaian temuan KTS/OB.\n5. Penyusunan Rencana Tindak Lanjut (RTL) pada Rapat Tinjauan Manajemen.",
-                'download_form_link' => '/halaman/halaman-ami',
+                'title' => 'Layanan Kaji Etik Penelitian (KEPK)',
+                'icon' => 'fa-solid fa-shield-heart',
+                'summary' => 'Telaah etik protokol penelitian kesehatan untuk penerbitan Surat Lolos Kaji Etik (Ethical Clearance) bagi peneliti internal & eksternal.',
+                'description' => 'Komite Etik Penelitian Kesehatan (KEPK) STIKES Panti Waluya Malang menjamin bahwa setiap penelitian yang melibatkan subjek manusia atau hewan coba mematuhi prinsip etik (respect for persons, beneficence, non-maleficence, dan justice).',
+                'requirements' => "1. Formulir Pengajuan Kaji Etik yang telah ditandatangani\n2. Protokol penelitian lengkap beserta instrumen penelitian\n3. Penjelasan Sebelum Persetujuan (PSP) dan Informed Consent\n4. Surat pengantar institusi / pembimbing (untuk mahasiswa)",
+                'procedure' => "1. Peneliti melengkapi berkas protokol dan formulir KEPK.\n2. Pengajuan berkas secara daring/luring ke sekretariat KEPK LPPM.\n3. Skrining kelengkapan administrasi dan penentuan kategori telaah (Exempt/Expedited/Full Board).\n4. Proses telaah oleh tim penelaah etik dan penyampaian catatan perbaikan (jika ada).\n5. Penerbitan sertifikat Ethical Clearance (EC).",
+                'download_form_link' => '/halaman/komite-etik-kepk',
                 'order_index' => 3,
                 'is_active' => true,
             ]
         );
 
         Service::updateOrCreate(
-            ['slug' => 'survei-kepuasan-pelanggan'],
+            ['slug' => 'fasilitasi-sentra-hki'],
             [
-                'title' => 'Survei Kepuasan Civitas Akademika',
-                'icon' => 'fa-solid fa-square-poll-vertical',
-                'summary' => 'Pengukuran kepuasan berkala bagi dosen, tendik, mahasiswa, alumni, dan stakeholder institusi.',
-                'description' => 'Survei kepuasan digunakan sebagai instrumen evaluasi kinerja layanan institusi guna mengetahui tingkat kepuasan pemangku kepentingan dan merumuskan prioritas peningkatan mutu.',
-                'requirements' => "1. Kuesioner daring resmi LPMI\n2. Responden aktif civitas akademika atau mitra STIKES Panti Waluya",
-                'procedure' => "1. Pemilihan kategori responden (Dosen, Mahasiswa, Tendik, Alumni, Mitra).\n2. Pengisian kuesioner pada link yang disediakan.\n3. Pengolahan data statistik oleh Tim Monev LPMI.\n4. Publikasi Laporan Survei Kepuasan tahunan.",
-                'download_form_link' => '/halaman/laporansurveykepuasan-2',
+                'title' => 'Fasilitasi Sentra HKI & Hak Cipta',
+                'icon' => 'fa-solid fa-copyright',
+                'summary' => 'Pendampingan pendaftaran Hak Cipta, Paten Sederhana, dan Desain Industri ke DJKI Kemenkumham bagi dosen dan mahasiswa.',
+                'description' => 'Sentra HKI LPPM membantu melindungi kekayaan intelektual hasil penelitian dan pengabdian masyarakat sivitas akademika agar memiliki nilai hukum dan potensi hilirisasi.',
+                'requirements' => "1. Naskah/karya cipta (buku, modul, aplikasi, video, atau produk)\n2. Surat Pernyataan Hak Cipta dan Surat Pengalihan Hak (jika diperlukan)\n3. KTP seluruh pencipta dan formulir biodata pencipta",
+                'procedure' => "1. Pengusul menyerahkan draf karya dan kelengkapan berkas ke Sentra HKI LPPM.\n2. Verifikasi orisinalitas dan kelengkapan dokumen oleh tim Sentra HKI.\n3. Proses pendaftaran melalui sistem e-HakCipta DJKI.\n4. Penyerahan sertifikat resmi HKI kepada pengusul dan arsip institusi.",
+                'download_form_link' => '/halaman/sentra-hki-publikasi',
                 'order_index' => 4,
                 'is_active' => true,
             ]
         );
 
         Service::updateOrCreate(
-            ['slug' => 'pendampingan-akreditasi-institusi-dan-prodi'],
+            ['slug' => 'pendampingan-publikasi-jurnal'],
             [
-                'title' => 'Pendampingan Akreditasi Program Studi',
-                'icon' => 'fa-solid fa-certificate',
-                'summary' => 'Fasilitasi penyusunan dokumen akreditasi, simulasi asesmen lapangan, dan pendampingan BAN-PT / LAM-PTKes.',
-                'description' => 'LPMI mendampingi program studi dalam mempersiapkan Laporan Evaluasi Diri (LED), Laporan Kinerja Program Studi (LKPS), simulasi asesmen lapangan, hingga tindak lanjut rekomendasi asesor akreditasi.',
-                'requirements' => "1. SK Tim Akreditasi Program Studi\n2. Draf LKPS dan LED sesuai format instrumen akreditasi 9 kriteria",
-                'procedure' => "1. Pembentukan tim taskforce akreditasi prodi.\n2. Bimbingan teknis penyusunan data kuantitatif LKPS bersama LPMI.\n3. Reviu dokumen LED oleh reviewer internal.\n4. Simulasi visitasi lapangan (mock accreditation).\n5. Pendampingan selama Asesmen Lapangan resmi berlangsung.",
-                'download_form_link' => '/halaman/akred-regulasi',
+                'title' => 'Publikasi Ilmiah & Insentif Jurnal',
+                'icon' => 'fa-solid fa-book-journal-whills',
+                'summary' => 'Klinik manuskrip, cek similarity, pengelolaan jurnal ilmiah kampus, serta pengajuan klaim insentif publikasi SINTA & Scopus.',
+                'description' => 'LPPM mendampingi dosen dan mahasiswa dalam meningkatkan kualitas naskah ilmiah sebelum submit ke jurnal nasional terakreditasi maupun jurnal internasional bereputasi, sekaligus memproses insentif publikasi.',
+                'requirements' => "1. Artikel ilmiah yang telah terbit (LoA / Published PDF & URL)\n2. Bukti indeksasi jurnal (SINTA / Scopus / WoS)\n3. Surat pengajuan insentif publikasi sesuai ketentuan LPPM",
+                'procedure' => "1. Penulis melampirkan bukti terbit artikel dan halaman indeksasi jurnal.\n2. Verifikasi oleh Koordinator Bidang Publikasi Ilmiah LPPM.\n3. Persetujuan pimpinan institusi dan pencairan insentif publikasi.",
+                'download_form_link' => '/halaman/sentra-hki-publikasi',
                 'order_index' => 5,
                 'is_active' => true,
             ]
         );
 
-        // 6. Real LPMI Team Members (Matched to spmi.stikespantiwaluya.ac.id)
+        // 6. LPPM Team Members
         $team = [
             [
-                'name' => 'Ns. Febrina Secsaria Handini, M.Kep.',
-                'title_degree' => 'M.Kep.',
-                'identifier' => 'Kepala LPMI',
-                'position' => 'Kepala Lembaga Penjaminan Mutu Internal',
-                'photo' => '/storage/team/febrina-secsaria-handini.png',
-                'bio' => 'Menegakkan pelaksanaan penjaminan mutu di lingkungan STIKes Panti Waluya Malang (SPWM) berdasarkan siklus PPEPP dan didasarkan pada Undang-undang yang berlaku.',
-                'email' => 'febrina.handini@pantiwaluya.ac.id',
+                'name' => 'Kepala LPPM STIKES Panti Waluya',
+                'title_degree' => 'M.Kep. / M.Kes.',
+                'identifier' => 'Kepala LPPM',
+                'position' => 'Kepala Lembaga Penelitian dan Pengabdian kepada Masyarakat',
+                'photo' => null,
+                'bio' => 'Memimpin, mengoordinasikan, dan mengarahkan kebijakan strategis penelitian, pengabdian masyarakat, publikasi ilmiah, serta kemitraan riset di lingkungan STIKES Panti Waluya Malang.',
+                'email' => 'lppm@pantiwaluya.ac.id',
                 'phone' => '0341-369003',
                 'order_index' => 1,
             ],
             [
-                'name' => 'Atanasius Omega Dewantara, SE',
-                'title_degree' => 'SE',
-                'identifier' => 'Sekretaris & Administrasi',
-                'position' => 'Sekretaris dan Administrasi LPMI',
-                'photo' => '/storage/team/atanasius-omega-dewantara.png',
-                'bio' => 'Membantu mengatur sistem manajemen administrasi di Lembaga Penjaminan Mutu Internal (LPMI) STIKes Panti Waluya Malang.',
-                'email' => 'atanasius.omega@pantiwaluya.ac.id',
+                'name' => 'Sekretaris & Administrasi LPPM',
+                'title_degree' => 'S.E. / S.Kom.',
+                'identifier' => 'Sekretaris LPPM',
+                'position' => 'Sekretaris dan Tata Usaha LPPM',
+                'photo' => null,
+                'bio' => 'Mengelola administrasi persuratan, pengarsipan proposal dan laporan penelitian/pengmas, serta layanan informasi harian di kantor LPPM.',
+                'email' => 'lppm@pantiwaluya.ac.id',
                 'phone' => '0341-369003',
                 'order_index' => 2,
             ],
             [
-                'name' => 'Ns. Oktavia Indriyani, S.Kep.',
-                'title_degree' => 'S.Kep.',
-                'identifier' => 'Koordinator Teknologi',
-                'position' => 'Koordinator Bidang Pengembangan Teknologi LPMI',
-                'photo' => '/storage/team/oktavia-indriyani.png',
-                'bio' => 'Membantu mengatur sistem teknologi informasi di Lembaga Penjaminan Mutu Internal (LPMI) STIKes Panti Waluya Malang.',
-                'email' => 'oktavia.indriyani@pantiwaluya.ac.id',
+                'name' => 'Koordinator Bidang Penelitian',
+                'title_degree' => 'M.Kep. / M.Farm.',
+                'identifier' => 'Bidang Penelitian',
+                'position' => 'Koordinator Penelitian & Publikasi Ilmiah',
+                'photo' => null,
+                'bio' => 'Mengelola program hibah penelitian internal & eksternal (BIMA), pendampingan klinik proposal, monitoring evaluasi riset, serta publikasi jurnal ilmiah.',
+                'email' => 'lppm@pantiwaluya.ac.id',
                 'phone' => '0341-369003',
                 'order_index' => 3,
             ],
             [
-                'name' => 'Ns. Maria Prieska Putri P. A., S.Kep., M.Kes.',
-                'title_degree' => 'S.Kep., M.Kes.',
-                'identifier' => 'Koordinator Monev',
-                'position' => 'Koordinator Bidang Monev dan Survey Kepuasan LPMI',
-                'photo' => '/storage/team/maria-prieska-putri.png',
-                'bio' => 'Membantu mengatur sistem monitoring evaluasi dan survey kepuasan di STIKes Panti Waluya Malang.',
-                'email' => 'maria.prieska@pantiwaluya.ac.id',
+                'name' => 'Koordinator Bidang Pengabdian Masyarakat',
+                'title_degree' => 'M.Kes.',
+                'identifier' => 'Bidang Pengmas',
+                'position' => 'Koordinator Pengabdian kepada Masyarakat',
+                'photo' => null,
+                'bio' => 'Mengelola program pengabdian masyarakat berbasis hasil riset, desa binaan, KKN tematik kesehatan, dan kemitraan pemberdayaan komunitas.',
+                'email' => 'lppm@pantiwaluya.ac.id',
                 'phone' => '0341-369003',
                 'order_index' => 4,
             ],
             [
-                'name' => 'Wisoedhanie Widi Anugrahati, S.K.M., M.Kes.',
-                'title_degree' => 'S.K.M., M.Kes.',
-                'identifier' => 'Koordinator AMI',
-                'position' => 'Koordinator Bidang Audit Mutu Internal LPMI',
-                'photo' => '/storage/team/wisoedhanie-widi-anugrahati.png',
-                'bio' => 'Membantu mengatur pelaksanaan audit mutu internal (AMI) di STIKes Panti Waluya Malang.',
-                'email' => 'wisoedhanie.widi@pantiwaluya.ac.id',
+                'name' => 'Ketua Komite Etik (KEPK)',
+                'title_degree' => 'M.Kep. / M.Biomed.',
+                'identifier' => 'Ketua KEPK',
+                'position' => 'Ketua Komite Etik Penelitian Kesehatan (KEPK)',
+                'photo' => null,
+                'bio' => 'Memimpin pelaksanaan telaah etik penelitian kesehatan dan penerbitan surat lolos kaji etik (Ethical Clearance) sesuai standar KEPPKN.',
+                'email' => 'kepk@pantiwaluya.ac.id',
                 'phone' => '0341-369003',
                 'order_index' => 5,
             ],
             [
-                'name' => 'Venny Kurnia Andika, S.Si., M.Biotech',
-                'title_degree' => 'S.Si., M.Biotech',
-                'identifier' => 'Koordinator AMI',
-                'position' => 'Koordinator Bidang Audit Mutu Internal LPMI',
-                'photo' => '/storage/team/venny-kurnia-andika.png',
-                'bio' => 'Membantu mengatur pelaksanaan audit mutu internal (AMI) di STIKes Panti Waluya Malang.',
-                'email' => 'venny.kurnia@pantiwaluya.ac.id',
+                'name' => 'Koordinator Sentra HKI & Inovasi',
+                'title_degree' => 'M.Si. / M.T.',
+                'identifier' => 'Sentra HKI',
+                'position' => 'Koordinator Sentra HKI & Hilirisasi Produk',
+                'photo' => null,
+                'bio' => 'Memfasilitasi pendaftaran hak cipta, paten sederhana, serta mendorong hilirisasi produk inovasi kesehatan hasil karya dosen dan mahasiswa.',
+                'email' => 'hki@pantiwaluya.ac.id',
                 'phone' => '0341-369003',
                 'order_index' => 6,
-            ],
-            [
-                'name' => 'Ns. Oda Debora, S.Kep.',
-                'title_degree' => 'S.Kep.',
-                'identifier' => 'Koordinator Dokumen Mutu',
-                'position' => 'Koordinator Bidang Pengembangan Dokumen Mutu LPMI',
-                'photo' => '/storage/team/oda-debora.png',
-                'bio' => 'Membantu mengatur pelaksanaan pengembangan dokumen mutu di STIKes Panti Waluya Malang.',
-                'email' => 'oda.debora@pantiwaluya.ac.id',
-                'phone' => '0341-369003',
-                'order_index' => 7,
-            ],
-            [
-                'name' => 'Ns. Narita Diatanti, S.Kep',
-                'title_degree' => 'S.Kep.',
-                'identifier' => 'Koordinator Dokumen Mutu',
-                'position' => 'Koordinator Bidang Pengembangan Dokumen Mutu LPMI',
-                'photo' => '/storage/team/narita-diatanti.png',
-                'bio' => 'Membantu mengatur pelaksanaan pengembangan dokumen mutu di STIKes Panti Waluya Malang.',
-                'email' => 'narita.diatanti@pantiwaluya.ac.id',
-                'phone' => '0341-369003',
-                'order_index' => 8,
             ],
         ];
 
@@ -399,169 +392,154 @@ class DatabaseSeeder extends Seeder
             TeamMember::updateOrCreate(['name' => $m['name']], $m);
         }
 
-        // 7. LPMI Events / Agenda
+        // 7. LPPM Events / Agenda
         Event::updateOrCreate(
-            ['slug' => 'audit-mutu-internal-ami-semester-genap-2025-2026'],
+            ['slug' => 'klinik-penyusunan-proposal-hibah-penelitian-dan-pengmas-2026'],
             [
-                'title' => 'Audit Mutu Internal (AMI) Akademik Semester Genap 2025/2026',
-                'location' => 'Seluruh Program Studi & Ruang Rapat LPMI STIKES Panti Waluya',
-                'start_date' => now()->addDays(14)->setTime(8, 30),
-                'end_date' => now()->addDays(16)->setTime(16, 0),
-                'description' => 'Visitasi lapangan dan klarifikasi audit mutu internal oleh tim auditor LPMI pada Prodi S1 Keperawatan, Profesi Ners, S1 Farmasi, dan D4 MIK.',
-                'registration_link' => '/halaman/halaman-ami',
+                'title' => 'Sosialisasi & Klinik Penyusunan Proposal Hibah Penelitian dan Pengabdian Masyarakat',
+                'location' => 'Aula STIKES Panti Waluya Malang & Zoom Meeting',
+                'start_date' => now()->addDays(10)->setTime(9, 0),
+                'end_date' => now()->addDays(10)->setTime(13, 0),
+                'description' => 'Pendampingan teknis penyusunan proposal hibah internal dan eksternal (BIMA/DRTPM) bersama reviewer nasional untuk meningkatkan peluang lolos pendanaan.',
+                'registration_link' => '/halaman/penelitian',
                 'is_active' => true,
             ]
         );
 
         Event::updateOrCreate(
-            ['slug' => 'rapat-tinjauan-manajemen-rtm-hasil-ami-tahunan'],
+            ['slug' => 'workshop-penulisan-artikel-ilmiah-sinta-dan-scopus'],
             [
-                'title' => 'Rapat Tinjauan Manajemen (RTM) Hasil Audit Mutu Internal',
+                'title' => 'Workshop Penulisan Artikel Ilmiah Bereputasi Scopus & Strategi Submit Jurnal SINTA',
+                'location' => 'Ruang Seminar Lt. 2 STIKES Panti Waluya Malang',
+                'start_date' => now()->addDays(21)->setTime(8, 30),
+                'end_date' => now()->addDays(21)->setTime(15, 30),
+                'description' => 'Pelatihan manajemen referensi, struktur manuskrip IMRAD, dan strategi menghindari predatory journal bagi dosen dan mahasiswa tingkat akhir.',
+                'registration_link' => '/halaman/sentra-hki-publikasi',
+                'is_active' => true,
+            ]
+        );
+
+        Event::updateOrCreate(
+            ['slug' => 'seminar-nasional-hasil-penelitian-dan-pengmas-kesehatan'],
+            [
+                'title' => 'Seminar Nasional Hasil Penelitian dan Pengabdian Masyarakat Kesehatan',
                 'location' => 'Auditorium STIKES Panti Waluya Malang',
-                'start_date' => now()->addDays(28)->setTime(9, 0),
-                'end_date' => now()->addDays(28)->setTime(14, 0),
-                'description' => 'Pemaparan temuan audit mutu, penetapan rekomendasi pengendalian, dan perumusan Rencana Tindak Lanjut (RTL) bersama pimpinan institusi.',
-                'registration_link' => '/halaman/dokumen-spmi',
+                'start_date' => now()->addDays(35)->setTime(8, 0),
+                'end_date' => now()->addDays(35)->setTime(16, 0),
+                'description' => 'Forum diseminasi hasil penelitian dan pengabdian masyarakat bidang keperawatan, farmasi bahan alam, dan manajemen informasi kesehatan.',
+                'registration_link' => '/kontak',
                 'is_active' => true,
             ]
         );
 
-        // 8. LPMI Documents (Matched to Drive links on spmi.stikespantiwaluya.ac.id)
+        // 8. LPPM Documents
         $documents = [
             [
-                'title' => 'Dokumen Rencana Strategis (Renstra) Institusi STIKES Panti Waluya Malang',
-                'category_id' => $catSpmi->id,
-                'file_path' => 'https://drive.google.com/file/d/1YPc2CRsVJoLWqyQG4xeZ01kc9-X35Kzv/view?usp=drive_link',
+                'title' => 'Rencana Induk Penelitian (RIP) STIKES Panti Waluya Malang',
+                'category_id' => $catPenelitian->id,
+                'file_path' => '/unduhan',
                 'file_type' => 'PDF',
-                'file_size' => 'Google Drive',
-                'description' => 'Dokumen arah kebijakan dan rencana strategis jangka menengah institusi.',
+                'file_size' => 'Dokumen Resmi',
+                'description' => 'Peta jalan (roadmap) dan arah kebijakan pengembangan penelitian institusi jangka menengah dan panjang.',
             ],
             [
-                'title' => 'Dokumen Rencana Operasional (Renop) Institusi',
-                'category_id' => $catSpmi->id,
-                'file_path' => 'https://drive.google.com/drive/folders/1ycvGF9eyfy1cYTTS-589HHqIlcsL5yQg?usp=drive_link',
-                'file_type' => 'FOLDER',
-                'file_size' => 'Google Drive',
-                'description' => 'Kumpulan rencana operasional tahunan unit kerja dan program studi.',
-            ],
-            [
-                'title' => 'Dokumen Kebijakan SPMI STIKES Panti Waluya Malang',
-                'category_id' => $catSpmi->id,
-                'file_path' => 'https://drive.google.com/file/d/18RCOMR2QteF4gctv40__g3SZp-BCw1I8/view?usp=drive_link',
+                'title' => 'Buku Panduan Penelitian & Pengabdian Masyarakat (Edisi Terbaru)',
+                'category_id' => $catPenelitian->id,
+                'file_path' => '/unduhan',
                 'file_type' => 'PDF',
-                'file_size' => 'Google Drive',
-                'description' => 'Kebijakan resmi sistem penjaminan mutu internal STIKES Panti Waluya Malang.',
+                'file_size' => 'Dokumen Resmi',
+                'description' => 'Pedoman teknis pengusulan, pelaksanaan, monitoring, evaluasi, serta luaran hibah penelitian dan pengmas.',
             ],
             [
-                'title' => 'Standar SNDIKTI & SNPT STIKES Panti Waluya Malang',
-                'category_id' => $catSpmi->id,
-                'file_path' => 'https://drive.google.com/drive/folders/1Sv0ZO3qRocBa6yeaNBvdnxdQNgkxQmGy?usp=drive_link',
-                'file_type' => 'FOLDER',
-                'file_size' => 'Google Drive',
-                'description' => 'Dokumen standar pendidikan, penelitian, pengabdian, dan standar tata pamong.',
+                'title' => 'Template Proposal & Laporan Akhir Penelitian',
+                'category_id' => $catPenelitian->id,
+                'file_path' => '/unduhan',
+                'file_type' => 'DOCX',
+                'file_size' => 'Template',
+                'description' => 'Format baku penyusunan proposal, laporan kemajuan, dan laporan akhir penelitian internal LPPM.',
             ],
             [
-                'title' => 'Standar Operasional Prosedur (SOP) Institusi',
-                'category_id' => $catSpmi->id,
-                'file_path' => 'https://drive.google.com/drive/folders/1QBryp28QyWJkWlYYti9qwmFN84mHCfnc?usp=drive_link',
-                'file_type' => 'FOLDER',
-                'file_size' => 'Google Drive',
-                'description' => 'Kumpulan SOP baku pelaksanaan proses akademik dan penunjang.',
-            ],
-            [
-                'title' => 'Kumpulan Formulir Mutu SPMI',
-                'category_id' => $catSpmi->id,
-                'file_path' => 'https://drive.google.com/drive/folders/17VIWEdXyLRdztCxpCwJcd8kYUYad688q?usp=drive_link',
-                'file_type' => 'FOLDER',
-                'file_size' => 'Google Drive',
-                'description' => 'Formulir pencatatan, pemantauan, dan evaluasi pelaksanaan standar.',
-            ],
-            [
-                'title' => 'Laporan Audit Mutu Internal (AMI)',
-                'category_id' => $catAmi->id,
-                'file_path' => 'https://drive.google.com/drive/folders/12IkJCQb32-Vc8wV3BxxooY-jjQs3TVGo?usp=drive_link',
-                'file_type' => 'FOLDER',
-                'file_size' => 'Google Drive',
-                'description' => 'Dokumen laporan hasil AMI seluruh program studi per tahun.',
-            ],
-            [
-                'title' => 'Laporan Monitoring dan Evaluasi (MONEV)',
-                'category_id' => $catMonev->id,
-                'file_path' => 'https://drive.google.com/drive/folders/1s8QOMcfcOGr0HlJJ1SIqDd7YHEHPyCvG?usp=drive_link',
-                'file_type' => 'FOLDER',
-                'file_size' => 'Google Drive',
-                'description' => 'Laporan monitoring berkala kegiatan tridharma dan unit kerja.',
-            ],
-            [
-                'title' => 'Laporan Hasil Survei Kepuasan Civitas Akademika',
-                'category_id' => $catSurvei->id,
-                'file_path' => 'https://drive.google.com/drive/folders/1IQ3r6WrJU3nIOpVLrHLzXzjP-_2NcVSH?usp=drive_link',
-                'file_type' => 'FOLDER',
-                'file_size' => 'Google Drive',
-                'description' => 'Analisis hasil survei kepuasan dosen, mahasiswa, tendik, dan pengguna lulusan.',
-            ],
-            [
-                'title' => 'Laporan Rapat Tinjauan Manajemen (RTM)',
-                'category_id' => $catMonev->id,
-                'file_path' => 'https://drive.google.com/drive/folders/14-mFE32BRvJ3q3cHOQ-8OqrXyn75XHdQ?usp=drive_link',
-                'file_type' => 'FOLDER',
-                'file_size' => 'Google Drive',
-                'description' => 'Notulensi dan rumusan tindak lanjut rapat tinjauan manajemen.',
-            ],
-            [
-                'title' => 'Regulasi Permendiktisaintek No 39 Tahun 2025 tentang Penjaminan Mutu',
-                'category_id' => $catAkred->id,
-                'file_path' => 'https://drive.google.com/file/d/1-A6PSNdCXQHzeZtv6m5NBZertxHx0ZOb/view?usp=sharing',
+                'title' => 'Rencana Strategis (Renstra) Pengabdian kepada Masyarakat',
+                'category_id' => $catPengmas->id,
+                'file_path' => '/unduhan',
                 'file_type' => 'PDF',
-                'file_size' => 'Google Drive',
-                'description' => 'Peraturan Menteri Pendidikan Tinggi, Sains, dan Teknologi terkait standar dan penjaminan mutu pendidikan tinggi.',
+                'file_size' => 'Dokumen Resmi',
+                'description' => 'Dokumen perencanaan strategis program pengabdian masyarakat dan desa binaan STIKES Panti Waluya Malang.',
+            ],
+            [
+                'title' => 'Template Proposal & Laporan Pengabdian Masyarakat',
+                'category_id' => $catPengmas->id,
+                'file_path' => '/unduhan',
+                'file_type' => 'DOCX',
+                'file_size' => 'Template',
+                'description' => 'Format usulan program pengabdian masyarakat dan surat pernyataan kesediaan mitra.',
+            ],
+            [
+                'title' => 'Pedoman Operasional Baku (POB) & Formulir Kaji Etik KEPK',
+                'category_id' => $catKepk->id,
+                'file_path' => '/unduhan',
+                'file_type' => 'PDF / DOCX',
+                'file_size' => 'Paket Berkas',
+                'description' => 'Kumpulan POB, formulir pendaftaran telaah etik, template protokol, dan contoh Informed Consent (PSP).',
+            ],
+            [
+                'title' => 'Panduan Pendaftaran Hak Cipta & Paten (Sentra HKI)',
+                'category_id' => $catHki->id,
+                'file_path' => '/unduhan',
+                'file_type' => 'PDF',
+                'file_size' => 'Panduan',
+                'description' => 'Prosedur pengajuan Hak Cipta, surat pernyataan keaslian karya, dan alur pendaftaran ke DJKI melalui LPPM.',
+            ],
+            [
+                'title' => 'Pedoman Insentif Publikasi Jurnal Ilmiah & Buku Ajar',
+                'category_id' => $catHki->id,
+                'file_path' => '/unduhan',
+                'file_type' => 'PDF',
+                'file_size' => 'Pedoman',
+                'description' => 'Ketentuan besaran dan syarat klaim insentif publikasi artikel pada jurnal SINTA, Scopus, dan penerbitan buku ber-ISBN.',
+            ],
+            [
+                'title' => 'Laporan Kinerja Penelitian & Pengabdian Masyarakat Tahunan',
+                'category_id' => $catLaporan->id,
+                'file_path' => '/unduhan',
+                'file_type' => 'PDF',
+                'file_size' => 'Laporan',
+                'description' => 'Rekapitulasi capaian kinerja riset, pengabdian masyarakat, publikasi, dan HKI sivitas akademika.',
             ],
         ];
 
         foreach ($documents as $doc) {
             Document::updateOrCreate(
                 ['title' => $doc['title']],
-                array_merge($doc, ['downloads_count' => rand(50, 400), 'is_published' => true])
+                array_merge($doc, ['downloads_count' => rand(45, 320), 'is_published' => true])
             );
         }
 
-        // 9. LPMI Photo Galleries
+        // 9. LPPM Photo Galleries
         $galleries = [
             [
-                'title' => 'Banner LPMI STIKES Panti Waluya Malang',
-                'category' => 'Identitas',
-                'image_path' => '/storage/galleries/banner-lpmi.png',
-                'caption' => 'Banner Resmi Lembaga Penjaminan Mutu Internal (LPMI) STIKes Panti Waluya Malang.',
+                'title' => 'Gedung Kampus STIKES Panti Waluya Malang',
+                'category' => 'Fasilitas',
+                'image_path' => '/storage/galleries/gedung-skew.jpg',
+                'caption' => 'Kampus STIKES Panti Waluya Malang di Jalan Yulius Usman No. 62 Malang, lokasi Kantor LPPM dan Pusat Riset.',
             ],
             [
                 'title' => 'Penganugerahan Prestasi Kampus STIKES Panti Waluya Malang',
                 'category' => 'Prestasi',
                 'image_path' => '/storage/galleries/photo-penganugerahan-kampus.png',
-                'caption' => 'Penerimaan sertifikat anugerah kampus berprestasi dalam tata kelola dan penjaminan mutu.',
+                'caption' => 'Apresiasi capaian kinerja tridharma perguruan tinggi termasuk bidang penelitian dan pengabdian masyarakat.',
             ],
             [
-                'title' => 'Sertifikat Penganugerahan Kampus Berprestasi Ristekdikti',
+                'title' => 'Piagam Penghargaan Kinerja Institusi',
                 'category' => 'Penghargaan',
-                'image_path' => '/storage/galleries/sertifikat-penganugerahan-kampus.png',
-                'caption' => 'Piagam penghargaan atas tata kelola mutu dan kinerja institusi unggul.',
+                'image_path' => '/storage/galleries/sertifikat-anugrah-ristekdikti18.jpg',
+                'caption' => 'Penghargaan kinerja perguruan tinggi yang mendorong produktivitas riset dan inovasi kesehatan.',
             ],
             [
-                'title' => 'Sertifikat Akreditasi Perguruan Tinggi BAN-PT 2025',
-                'category' => 'Akreditasi',
-                'image_path' => '/storage/akreditasi/sertifikat-akreditasi-ban-pt-2025.jpg',
-                'caption' => 'Sertifikat Akreditasi Institusi STIKES Panti Waluya Malang resmi dari BAN-PT.',
-            ],
-            [
-                'title' => 'Gedung Kampus STIKES Panti Waluya Malang',
-                'category' => 'Fasilitas',
-                'image_path' => '/storage/galleries/gedung-skew.jpg',
-                'caption' => 'Gedung Kampus STIKES Panti Waluya Malang di Jalan Yulius Usman No. 62 Malang.',
-            ],
-            [
-                'title' => 'Dokumentasi Prestasi Civitas Akademika',
+                'title' => 'Dokumentasi Prestasi Riset & Pengmas Civitas Akademika',
                 'category' => 'Kegiatan',
                 'image_path' => '/storage/galleries/prestasi.jpg',
-                'caption' => 'Capaian prestasi dosen dan mahasiswa dalam bidang akademik dan penjaminan mutu.',
+                'caption' => 'Kolaborasi dosen dan mahasiswa dalam kegiatan penelitian, diseminasi ilmiah, dan pengabdian masyarakat.',
             ],
         ];
 
@@ -569,43 +547,43 @@ class DatabaseSeeder extends Seeder
             Gallery::updateOrCreate(['title' => $gal['title']], $gal);
         }
 
-        // 10. Carousel Banner Slides (Downloaded Real Images from spmi.stikespantiwaluya.ac.id)
+        // 10. Carousel Banner Slides
         $carousels = [
             [
-                'title' => 'Sistem Penjaminan Mutu Internal (SPMI)',
-                'subtitle' => 'Membangun budaya mutu perguruan tinggi yang berkualitas, akuntabel, dan berkelanjutan berlandaskan siklus PPEPP.',
+                'title' => 'Pusat Riset Kesehatan & Inovasi Ilmiah',
+                'subtitle' => 'Mendorong penelitian berkualitas di bidang keperawatan, farmasi bahan alam, dan manajemen informasi kesehatan.',
                 'image_path' => '/storage/carousels/beranda-web-1.jpg',
-                'button_text' => 'Dokumen SPMI',
-                'button_link' => '/halaman/dokumen-spmi',
+                'button_text' => 'Program Penelitian',
+                'button_link' => '/halaman/penelitian',
                 'order_index' => 1,
                 'show_overlay' => true,
                 'is_active' => true,
             ],
             [
-                'title' => 'Audit Mutu Internal (AMI) Berkala',
-                'subtitle' => 'Memastikan kesesuaian dan efektivitas implementasi standar pendidikan tinggi di seluruh program studi.',
+                'title' => 'Pengabdian kepada Masyarakat Berkarakter Kasih',
+                'subtitle' => 'Menerapkan hasil riset berbasis bukti ilmiah untuk pemberdayaan dan peningkatan derajat kesehatan masyarakat.',
                 'image_path' => '/storage/carousels/beranda-web-2.jpg',
-                'button_text' => 'Halaman AMI',
-                'button_link' => '/halaman/halaman-ami',
+                'button_text' => 'Program Pengmas',
+                'button_link' => '/halaman/pengabdian-masyarakat',
                 'order_index' => 2,
                 'show_overlay' => true,
                 'is_active' => true,
             ],
             [
-                'title' => 'Akreditasi Institusi & Program Studi',
-                'subtitle' => 'Pengakuan mutu eksternal berstandar nasional dan internasional dari BAN-PT serta LAM-PTKes.',
+                'title' => 'Komite Etik Penelitian Kesehatan (KEPK)',
+                'subtitle' => 'Layanan telaah etik protokol penelitian dan penerbitan Ethical Clearance secara profesional dan akuntabel.',
                 'image_path' => '/storage/carousels/beranda-web-3.jpg',
-                'button_text' => 'Lihat Akreditasi',
-                'button_link' => '/halaman/akred-regulasi',
+                'button_text' => 'Layanan KEPK',
+                'button_link' => '/halaman/komite-etik-kepk',
                 'order_index' => 3,
                 'show_overlay' => true,
                 'is_active' => true,
             ],
             [
-                'title' => 'Layanan & Pengaduan Mutu Terpadu',
-                'subtitle' => 'Fasilitasi survei kepuasan, pengajuan dokumen mutu, dan pengaduan mutu daring secara transparan.',
+                'title' => 'Sentra HKI & Publikasi Ilmiah Bereputasi',
+                'subtitle' => 'Fasilitasi pendaftaran hak cipta, paten, serta pendampingan publikasi jurnal SINTA dan Scopus.',
                 'image_path' => '/storage/carousels/beranda-web-4.jpg',
-                'button_text' => 'Layanan Mutu',
+                'button_text' => 'Lihat Layanan',
                 'button_link' => '/layanan',
                 'order_index' => 4,
                 'show_overlay' => true,
@@ -617,26 +595,26 @@ class DatabaseSeeder extends Seeder
             Carousel::updateOrCreate(['order_index' => $c['order_index']], $c);
         }
 
-        // 11. Dynamic Pages (Matched Content from spmi.stikespantiwaluya.ac.id)
+        // 11. Dynamic Pages for LPPM
         $pages = [
             [
-                'slug' => 'profil-lpmi',
-                'title' => 'Profil LPMI',
-                'banner_image' => null,
+                'slug' => 'profil-lppm',
+                'title' => 'Profil LPPM',
+                'banner_image' => '/storage/carousels/beranda-web-1.jpg',
                 'order_index' => 1,
                 'is_published' => true,
                 'content' => '
                     <div class="space-y-6">
-                        <div class="rounded-2xl overflow-hidden shadow-md border border-slate-200">
-                            <img src="/storage/organization/profil-lpmi.jpg" alt="Profil LPMI" class="w-full object-cover">
-                        </div>
                         <div class="prose max-w-none text-slate-700 space-y-4">
-                            <h3 class="text-xl font-bold text-slate-900 border-b border-slate-200 pb-2">Lembaga Penjaminan Mutu Internal STIKes Panti Waluya Malang</h3>
+                            <h3 class="text-xl font-bold text-slate-900 border-b border-slate-200 pb-2">Lembaga Penelitian dan Pengabdian kepada Masyarakat (LPPM)</h3>
                             <p class="leading-relaxed">
-                                Lembaga Penjaminan Mutu Internal STIKes Panti Waluya Malang merupakan unit kerja yang ada di STIKes Panti Waluya Malang. LPMI SPWM bekerja dan bertanggungjawab kepada Ketua STIKes Panti Waluya Malang dalam melaksanakan tugasnya untuk mengkoordinir, memfasilitasi dan menggerakkan proses perencanaan, pelaksanaan, koordinasi, pengendalian, dan mengembangkan sistem penjaminan mutu di lingkungan perguruan tinggi.
+                                <strong>LPPM STIKES Panti Waluya Malang</strong> merupakan unsur pelaksana akademik di bawah koordinasi Ketua STIKES Panti Waluya Malang yang bertugas merencanakan, mengoordinasikan, memfasilitasi, memantau, dan mengevaluasi pelaksanaan kegiatan penelitian serta pengabdian kepada masyarakat.
                             </p>
                             <p class="leading-relaxed">
-                                Pelaksanaan penjaminan mutu dilakukan melalui <strong>Sistem Penjaminan Mutu Internal (SPMI)</strong> dengan siklus <strong>PPEPP</strong> (Penetapan, Pelaksanaan, Evaluasi, Pengendalian, dan Peningkatan), serta didukung oleh Sistem Penjaminan Mutu Eksternal (SPME) melalui proses akreditasi dan evaluasi eksternal. Melalui sistem tersebut, LPMI berkomitmen untuk menjamin terpenuhinya standar mutu, mendorong perbaikan berkelanjutan (continuous improvement), dan mendukung pencapaian visi dan misi perguruan tinggi.
+                                Dalam menjalankan perannya, LPPM berpedoman pada Rencana Induk Penelitian (RIP) dan Rencana Strategis (Renstra) Pengabdian kepada Masyarakat yang selaras dengan visi institusi dalam menghasilkan inovasi di bidang keperawatan, farmasi bahan alam, dan manajemen informasi kesehatan.
+                            </p>
+                            <p class="leading-relaxed">
+                                LPPM juga menaungi <strong>Komite Etik Penelitian Kesehatan (KEPK)</strong> untuk menjamin kelayakan etik setiap penelitian kesehatan, serta <strong>Sentra HKI dan Unit Publikasi Ilmiah</strong> untuk mendorong hilirisasi karya intelektual dan diseminasi hasil riset pada jurnal nasional terakreditasi SINTA maupun jurnal internasional bereputasi.
                             </p>
                         </div>
                     </div>
@@ -644,40 +622,40 @@ class DatabaseSeeder extends Seeder
             ],
             [
                 'slug' => 'visi-misi',
-                'title' => 'Visi & Misi LPMI',
+                'title' => 'Visi & Misi LPPM',
                 'banner_image' => '/storage/carousels/beranda-web-1.jpg',
                 'order_index' => 2,
                 'is_published' => true,
                 'content' => '
                     <div class="space-y-8">
-                        <div class="p-6 bg-sky-50 border-l-4 border-sky-600 rounded-r-xl">
-                            <h3 class="text-xl font-bold text-sky-950 mb-2 flex items-center">
-                                <i class="fa-solid fa-eye text-sky-600 mr-3"></i> Visi LPMI STIKes Panti Waluya Malang
+                        <div class="p-6 bg-cyan-50 border-l-4 border-cyan-700 rounded-r-xl">
+                            <h3 class="text-xl font-bold text-cyan-950 mb-2 flex items-center">
+                                <i class="fa-solid fa-eye text-cyan-700 mr-3"></i> Visi LPPM STIKES Panti Waluya Malang
                             </h3>
                             <p class="text-slate-800 text-base leading-relaxed">
-                                Menjamin dan meningkatkan mutu Perguruan Tinggi secara berkelanjutan berdasar pada pemenuhan Standar Pendidikan Tinggi (Standar Dikti) serta pengakuan akreditasi nasional dan internasional guna mewujudkan visi STIKes Panti Waluya Malang.
+                                Menjadi pusat penelitian kesehatan dan pengabdian kepada masyarakat yang unggul, inovatif, berbasis bukti ilmiah, dan berkarakter kasih di tingkat nasional maupun internasional pada tahun 2030.
                             </p>
                         </div>
 
                         <div>
                             <h3 class="text-xl font-bold text-slate-900 mb-4 flex items-center">
-                                <i class="fa-solid fa-bullseye text-emerald-600 mr-3"></i> Misi LPMI
+                                <i class="fa-solid fa-bullseye text-emerald-600 mr-3"></i> Misi LPPM
                             </h3>
                             <ol class="list-decimal list-inside space-y-3 text-slate-700 bg-white p-6 rounded-xl border border-slate-200">
-                                <li class="leading-relaxed"><strong>Menyelenggarakan penetapan standar mutu</strong> berdasar pada kebutuhan pelanggan dan pengembangan institusi.</li>
-                                <li class="leading-relaxed"><strong>Menyelenggarakan pelaksanaan standar mutu</strong> berdasar pada kebutuhan pelanggan dan pengembangan institusi.</li>
-                                <li class="leading-relaxed"><strong>Menyelenggarakan evaluasi pelaksanaan standar mutu</strong> berdasar pada kebutuhan pelanggan dan pengembangan institusi.</li>
-                                <li class="leading-relaxed"><strong>Menyelenggarakan pengendalian pelaksanaan standar mutu</strong> berdasar pada hasil evaluasi pelaksanaan standar, kebutuhan pelanggan dan pengembangan institusi.</li>
-                                <li class="leading-relaxed"><strong>Menyelenggarakan peningkatan mutu</strong> berdasar pada hasil evaluasi pelaksanaan standar, kebutuhan pelanggan dan pengembangan institusi.</li>
+                                <li class="leading-relaxed"><strong>Menyelenggarakan penelitian kesehatan yang berkualitas dan etis</strong>, berorientasi pada inovasi klinis, keperawatan, farmasi bahan alam, serta manajemen informasi kesehatan.</li>
+                                <li class="leading-relaxed"><strong>Melaksanakan pengabdian kepada masyarakat berbasis bukti ilmiah (evidence-based)</strong> untuk meningkatkan derajat kesehatan dan kemandirian masyarakat.</li>
+                                <li class="leading-relaxed"><strong>Memfasilitasi publikasi ilmiah dan hilirisasi inovasi</strong> pada jurnal nasional terakreditasi SINTA, jurnal internasional bereputasi (Scopus/WoS), serta perolehan Hak Kekayaan Intelektual (HKI).</li>
+                                <li class="leading-relaxed"><strong>Menyelenggarakan layanan kaji etik penelitian kesehatan</strong> melalui Komite Etik Penelitian Kesehatan (KEPK) secara profesional dan akuntabel.</li>
+                                <li class="leading-relaxed"><strong>Memperluas jejaring kemitraan riset dan pengabdian</strong> dengan rumah sakit, fasilitas kesehatan, pemerintah daerah, industri, dan perguruan tinggi mitra.</li>
                             </ol>
                         </div>
 
                         <div class="p-6 bg-amber-50 border-l-4 border-amber-500 rounded-r-xl">
                             <h3 class="text-xl font-bold text-amber-950 mb-2 flex items-center">
-                                <i class="fa-solid fa-flag text-amber-600 mr-3"></i> Tujuan
+                                <i class="fa-solid fa-flag text-amber-600 mr-3"></i> Tujuan Strategis
                             </h3>
                             <p class="text-slate-800 text-base leading-relaxed">
-                                Menjamin pemenuhan Standar Pendidikan Tinggi (Standar Dikti) secara sistemik dan berkelanjutan, sehingga tumbuh dan berkembang budaya mutu di STIKes Panti Waluya Malang.
+                                Meningkatkan kuantitas dan kualitas penelitian serta pengabdian masyarakat sivitas akademika yang berdampak nyata bagi pengembangan ilmu pengetahuan kesehatan, pelayanan masyarakat, dan pencapaian akreditasi unggul institusi.
                             </p>
                         </div>
                     </div>
@@ -685,19 +663,19 @@ class DatabaseSeeder extends Seeder
             ],
             [
                 'slug' => 'tugas-fungsi',
-                'title' => 'Tugas & Fungsi LPMI',
+                'title' => 'Tugas & Fungsi LPPM',
                 'banner_image' => '/storage/carousels/beranda-web-2.jpg',
                 'order_index' => 3,
                 'is_published' => true,
                 'content' => '
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                         <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4">
-                            <div class="w-12 h-12 rounded-xl bg-blue-100 text-blue-700 flex items-center justify-center text-xl font-bold">
+                            <div class="w-12 h-12 rounded-xl bg-cyan-100 text-cyan-700 flex items-center justify-center text-xl font-bold">
                                 <i class="fa-solid fa-tasks"></i>
                             </div>
-                            <h3 class="text-xl font-bold text-slate-900">Tugas LPMI</h3>
+                            <h3 class="text-xl font-bold text-slate-900">Tugas Pokok LPPM</h3>
                             <p class="text-slate-700 leading-relaxed">
-                                LPMI bertugas merencanakan, melaksanakan, mengoordinasikan, mengendalikan, dan mengembangkan Sistem Penjaminan Mutu Internal (SPMI) secara berkelanjutan dalam rangka menjamin dan meningkatkan mutu penyelenggaraan pendidikan tinggi di STIKes Panti Waluya Malang.
+                                Merencanakan, mengoordinasikan, memfasilitasi, memantau, dan mengevaluasi pelaksanaan penelitian dan pengabdian kepada masyarakat di lingkungan STIKES Panti Waluya Malang sesuai Rencana Induk Penelitian (RIP) dan Renstra Pengmas.
                             </p>
                         </div>
 
@@ -705,769 +683,212 @@ class DatabaseSeeder extends Seeder
                             <div class="w-12 h-12 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-xl font-bold">
                                 <i class="fa-solid fa-cogs"></i>
                             </div>
-                            <h3 class="text-xl font-bold text-slate-900">Fungsi LPMI</h3>
-                            <p class="text-slate-700 leading-relaxed">
-                                Menyusun standar mutu, melaksanakan monitoring dan evaluasi, melakukan audit mutu internal (AMI), serta mendampingi persiapan dan pelaksanaan akreditasi guna mewujudkan budaya mutu di perguruan tinggi.
-                            </p>
+                            <h3 class="text-xl font-bold text-slate-900">Fungsi LPPM</h3>
+                            <ul class="list-disc list-inside space-y-2 text-slate-700 text-sm leading-relaxed">
+                                <li>Menyusun kebijakan, pedoman, dan standar operasional penelitian dan pengmas.</li>
+                                <li>Mengelola hibah internal serta mendampingi pengajuan hibah eksternal (BIMA/DRTPM).</li>
+                                <li>Menyelenggarakan telaah etik penelitian melalui Komite Etik (KEPK).</li>
+                                <li>Memfasilitasi publikasi jurnal ilmiah, seminar nasional, dan pendaftaran Sentra HKI.</li>
+                                <li>Membangun kerjasama riset dan pengmas dengan mitra kesehatan dan pemerintah.</li>
+                            </ul>
                         </div>
                     </div>
                 ',
             ],
             [
                 'slug' => 'struktur-organisasi',
-                'title' => 'Struktur Organisasi LPMI',
-                'banner_image' => null,
+                'title' => 'Struktur Organisasi LPPM',
+                'banner_image' => '/storage/carousels/beranda-web-1.jpg',
                 'order_index' => 4,
                 'is_published' => true,
                 'content' => '
-                    <div class="space-y-8">
-                        <div class="rounded-2xl overflow-hidden shadow-md border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 sm:p-6">
-                            <div class="flex flex-col sm:flex-row justify-between items-center gap-3 mb-4 pb-3 border-b border-slate-100 dark:border-slate-800">
-                                <h4 class="text-lg font-bold text-slate-900 dark:text-white flex items-center">
-                                    <i class="fa-solid fa-diagram-project mr-2 text-sky-600 dark:text-sky-400"></i> Bagan Struktur Organisasi LPMI
-                                </h4>
-                                <a href="/storage/organization/struktur-organisasi-lpmi.jpg" target="_blank" rel="noopener noreferrer" class="inline-flex items-center space-x-1.5 px-3 py-1.5 rounded-lg text-xs font-bold bg-sky-50 dark:bg-sky-950/60 text-sky-700 dark:text-sky-300 border border-sky-200 dark:border-sky-800 hover:bg-sky-100 dark:hover:bg-sky-900 transition shadow-sm">
-                                    <i class="fa-solid fa-expand text-sky-500"></i>
-                                    <span>Lihat Ukuran Penuh</span>
-                                    <i class="fa-solid fa-arrow-up-right-from-square text-[10px] ml-0.5 opacity-70"></i>
-                                </a>
-                            </div>
-                            <div class="bg-slate-50 dark:bg-slate-950 rounded-xl p-2 sm:p-4 border border-slate-200 dark:border-slate-800">
-                                <a href="/storage/organization/struktur-organisasi-lpmi.jpg" target="_blank" title="Klik untuk memperbesar gambar">
-                                    <img src="/storage/organization/struktur-organisasi-lpmi.jpg" alt="Bagan Struktur Organisasi LPMI" class="w-full max-h-[700px] object-contain mx-auto rounded-lg hover:scale-[1.01] transition duration-300">
-                                </a>
-                            </div>
-                            <p class="text-xs text-slate-400 italic text-center mt-2">
-                                * Klik pada bagan struktur organisasi untuk melihat gambar dalam resolusi penuh.
+                    <div class="space-y-6">
+                        <div class="p-6 bg-white rounded-2xl border border-slate-200 shadow-sm space-y-4">
+                            <h3 class="text-xl font-bold text-slate-900 flex items-center">
+                                <i class="fa-solid fa-sitemap text-cyan-700 mr-3"></i> Susunan Unit & Bidang Kerja LPPM
+                            </h3>
+                            <p class="text-slate-600 text-sm leading-relaxed">
+                                LPPM STIKES Panti Waluya Malang dipimpin oleh Kepala LPPM yang bertanggung jawab kepada Ketua STIKES, didukung oleh Sekretaris dan koordinator bidang operasional:
                             </p>
-                        </div>
-
-                        <div>
-                            <h4 class="text-xl font-bold text-slate-900 mb-4 border-b pb-2">Rincian Tugas Pokok Tim LPMI</h4>
-                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                                <div class="p-5 bg-white rounded-xl border border-slate-200 flex gap-4 items-start shadow-sm">
-                                    <img src="/storage/team/febrina-secsaria-handini.png" alt="Ns. Febrina" class="w-20 h-20 rounded-full object-cover border-2 border-sky-500 flex-shrink-0">
-                                    <div>
-                                        <h5 class="font-bold text-slate-900">Ns. Febrina Secsaria Handini, M.Kep.</h5>
-                                        <p class="text-xs text-sky-700 font-semibold mb-1">Kepala Lembaga Penjaminan Mutu Internal</p>
-                                        <p class="text-xs text-slate-600 leading-relaxed">Menegakkan pelaksanaan penjaminan mutu di lingkungan STIKes Panti Waluya Malang berdasarkan siklus PPEPP dan didasarkan pada perundang-undangan yang berlaku.</p>
-                                    </div>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
+                                <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+                                    <div class="font-bold text-slate-900">1. Kepala LPPM</div>
+                                    <p class="text-xs text-slate-600 mt-1">Pengarah kebijakan, tata kelola riset, pengmas, serta kemitraan strategis.</p>
                                 </div>
-
-                                <div class="p-5 bg-white rounded-xl border border-slate-200 flex gap-4 items-start shadow-sm">
-                                    <img src="/storage/team/atanasius-omega-dewantara.png" alt="Atanasius Omega" class="w-20 h-20 rounded-full object-cover border-2 border-sky-500 flex-shrink-0">
-                                    <div>
-                                        <h5 class="font-bold text-slate-900">Atanasius Omega Dewantara, SE</h5>
-                                        <p class="text-xs text-sky-700 font-semibold mb-1">Sekretaris dan Administrasi LPMI</p>
-                                        <p class="text-xs text-slate-600 leading-relaxed">Membantu mengatur sistem manajemen administrasi di Lembaga Penjaminan Mutu Internal (LPMI) STIKes Panti Waluya Malang.</p>
-                                    </div>
+                                <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+                                    <div class="font-bold text-slate-900">2. Sekretaris & Administrasi</div>
+                                    <p class="text-xs text-slate-600 mt-1">Pengelolaan administrasi, surat tugas, kontrak hibah, dan arsip luaran.</p>
                                 </div>
-
-                                <div class="p-5 bg-white rounded-xl border border-slate-200 flex gap-4 items-start shadow-sm">
-                                    <img src="/storage/team/oktavia-indriyani.png" alt="Ns. Oktavia" class="w-20 h-20 rounded-full object-cover border-2 border-sky-500 flex-shrink-0">
-                                    <div>
-                                        <h5 class="font-bold text-slate-900">Ns. Oktavia Indriyani, S.Kep.</h5>
-                                        <p class="text-xs text-sky-700 font-semibold mb-1">Koordinator Bidang Pengembangan Teknologi LPMI</p>
-                                        <p class="text-xs text-slate-600 leading-relaxed">Membantu mengatur sistem teknologi informasi di Lembaga Penjaminan Mutu Internal (LPMI) STIKes Panti Waluya Malang.</p>
-                                    </div>
+                                <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+                                    <div class="font-bold text-slate-900">3. Bidang Penelitian & Publikasi</div>
+                                    <p class="text-xs text-slate-600 mt-1">Pengelolaan hibah riset, review proposal, monev, dan insentif jurnal.</p>
                                 </div>
-
-                                <div class="p-5 bg-white rounded-xl border border-slate-200 flex gap-4 items-start shadow-sm">
-                                    <img src="/storage/team/maria-prieska-putri.png" alt="Ns. Maria Prieska" class="w-20 h-20 rounded-full object-cover border-2 border-sky-500 flex-shrink-0">
-                                    <div>
-                                        <h5 class="font-bold text-slate-900">Ns. Maria Prieska Putri P. A., S.Kep., M.Kes.</h5>
-                                        <p class="text-xs text-sky-700 font-semibold mb-1">Koordinator Bidang Monev & Survey Kepuasan</p>
-                                        <p class="text-xs text-slate-600 leading-relaxed">Membantu mengatur sistem monitoring evaluasi dan survey kepuasan di STIKes Panti Waluya Malang.</p>
-                                    </div>
+                                <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+                                    <div class="font-bold text-slate-900">4. Bidang Pengabdian Masyarakat</div>
+                                    <p class="text-xs text-slate-600 mt-1">Koordinasi hibah pengmas, desa binaan, dan pemberdayaan komunitas.</p>
                                 </div>
-
-                                <div class="p-5 bg-white rounded-xl border border-slate-200 flex gap-4 items-start shadow-sm">
-                                    <img src="/storage/team/wisoedhanie-widi-anugrahati.png" alt="Wisoedhanie Widi" class="w-20 h-20 rounded-full object-cover border-2 border-sky-500 flex-shrink-0">
-                                    <div>
-                                        <h5 class="font-bold text-slate-900">Wisoedhanie Widi Anugrahati, S.K.M., M.Kes.</h5>
-                                        <p class="text-xs text-sky-700 font-semibold mb-1">Koordinator Bidang Audit Mutu Internal (AMI)</p>
-                                        <p class="text-xs text-slate-600 leading-relaxed">Membantu mengatur pelaksanaan audit mutu internal (AMI) di STIKes Panti Waluya Malang.</p>
-                                    </div>
+                                <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+                                    <div class="font-bold text-slate-900">5. Komite Etik (KEPK)</div>
+                                    <p class="text-xs text-slate-600 mt-1">Telaah etik protokol penelitian kesehatan & penerbitan Ethical Clearance.</p>
                                 </div>
-
-                                <div class="p-5 bg-white rounded-xl border border-slate-200 flex gap-4 items-start shadow-sm">
-                                    <img src="/storage/team/venny-kurnia-andika.png" alt="Venny Kurnia" class="w-20 h-20 rounded-full object-cover border-2 border-sky-500 flex-shrink-0">
-                                    <div>
-                                        <h5 class="font-bold text-slate-900">Venny Kurnia Andika S.Si., M.Biotech</h5>
-                                        <p class="text-xs text-sky-700 font-semibold mb-1">Koordinator Bidang Audit Mutu Internal (AMI)</p>
-                                        <p class="text-xs text-slate-600 leading-relaxed">Membantu mengatur pelaksanaan audit mutu internal (AMI) di STIKes Panti Waluya Malang.</p>
-                                    </div>
-                                </div>
-
-                                <div class="p-5 bg-white rounded-xl border border-slate-200 flex gap-4 items-start shadow-sm">
-                                    <img src="/storage/team/oda-debora.png" alt="Ns. Oda Debora" class="w-20 h-20 rounded-full object-cover border-2 border-sky-500 flex-shrink-0">
-                                    <div>
-                                        <h5 class="font-bold text-slate-900">Ns. Oda Debora, S.Kep.</h5>
-                                        <p class="text-xs text-sky-700 font-semibold mb-1">Koordinator Bidang Pengembangan Dokumen Mutu</p>
-                                        <p class="text-xs text-slate-600 leading-relaxed">Membantu mengatur pelaksanaan pengembangan dokumen mutu di STIKes Panti Waluya Malang.</p>
-                                    </div>
-                                </div>
-
-                                <div class="p-5 bg-white rounded-xl border border-slate-200 flex gap-4 items-start shadow-sm">
-                                    <img src="/storage/team/narita-diatanti.png" alt="Ns. Narita" class="w-20 h-20 rounded-full object-cover border-2 border-sky-500 flex-shrink-0">
-                                    <div>
-                                        <h5 class="font-bold text-slate-900">Ns. Narita Diatanti, S.Kep</h5>
-                                        <p class="text-xs text-sky-700 font-semibold mb-1">Koordinator Bidang Pengembangan Dokumen Mutu</p>
-                                        <p class="text-xs text-slate-600 leading-relaxed">Membantu mengatur pelaksanaan pengembangan dokumen mutu di STIKes Panti Waluya Malang.</p>
-                                    </div>
+                                <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+                                    <div class="font-bold text-slate-900">6. Sentra HKI & Inovasi</div>
+                                    <p class="text-xs text-slate-600 mt-1">Pendampingan pendaftaran Hak Cipta, Paten, dan hilirisasi inovasi.</p>
                                 </div>
                             </div>
                         </div>
-                    </div>
-                ',
-            ],
-            [
-                'slug' => 'dokumen-spmi',
-                'title' => 'Dokumen SPMI',
-                'banner_image' => '/storage/carousels/beranda-web-3.jpg',
-                'order_index' => 5,
-                'is_published' => true,
-                'content' => '
-                    <div class="space-y-6 text-slate-700">
-                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                            <div class="p-6 bg-white rounded-2xl border border-slate-200 shadow-sm space-y-3">
-                                <div class="text-sky-600 text-2xl font-bold"><i class="fa-solid fa-book-bookmark"></i></div>
-                                <h4 class="text-lg font-bold text-slate-900">Kebijakan Mutu</h4>
-                                <p class="text-sm leading-relaxed">Kebijakan Mutu adalah dokumen resmi yang memuat arah, komitmen, dan prinsip dasar perguruan tinggi dalam menyelenggarakan penjaminan mutu secara berkelanjutan. Kebijakan mutu menjadi landasan utama dalam penyusunan standar, manual, dan seluruh dokumen SPMI, serta acuan bagi seluruh sivitas akademika dalam menjalankan budaya mutu.</p>
-                            </div>
-
-                            <div class="p-6 bg-white rounded-2xl border border-slate-200 shadow-sm space-y-3">
-                                <div class="text-emerald-600 text-2xl font-bold"><i class="fa-solid fa-list-check"></i></div>
-                                <h4 class="text-lg font-bold text-slate-900">Standar Mutu</h4>
-                                <p class="text-sm leading-relaxed">Standar Mutu adalah dokumen mutu berisi kriteria dan ukuran minimal yang harus dipenuhi dalam penyelenggaraan seluruh kegiatan tridharma perguruan tinggi serta tata kelola institusi. Standar mutu disusun mengacu pada Standar Nasional Pendidikan Tinggi (SN-Dikti) dan dikembangkan sesuai dengan visi, misi, serta kebutuhan institusi.</p>
-                            </div>
-
-                            <div class="p-6 bg-white rounded-2xl border border-slate-200 shadow-sm space-y-3">
-                                <div class="text-indigo-600 text-2xl font-bold"><i class="fa-solid fa-compass"></i></div>
-                                <h4 class="text-lg font-bold text-slate-900">Manual Mutu</h4>
-                                <p class="text-sm leading-relaxed">Manual Mutu merupakan dokumen yang menjelaskan sistem, mekanisme, struktur, dan prosedur pelaksanaan Sistem Penjaminan Mutu Internal. Manual mutu menjadi pedoman operasional bagi seluruh unit kerja dalam menerapkan penjaminan mutu secara terintegrasi dan berkelanjutan.</p>
-                            </div>
-
-                            <div class="p-6 bg-white rounded-2xl border border-slate-200 shadow-sm space-y-3">
-                                <div class="text-amber-600 text-2xl font-bold"><i class="fa-solid fa-arrows-spin"></i></div>
-                                <h4 class="text-lg font-bold text-slate-900">Siklus PPEPP</h4>
-                                <p class="text-sm leading-relaxed">Siklus PPEPP adalah tahapan pelaksanaan penjaminan mutu yang terdiri dari Penetapan, Pelaksanaan, Evaluasi, Pengendalian, dan Peningkatan standar mutu. Siklus ini bertujuan memastikan bahwa standar mutu tidak hanya ditetapkan, tetapi juga dilaksanakan, dievaluasi, dikendalikan, dan terus ditingkatkan secara berkelanjutan.</p>
-                            </div>
-
-                            <div class="p-6 bg-white rounded-2xl border border-slate-200 shadow-sm space-y-3">
-                                <div class="text-rose-600 text-2xl font-bold"><i class="fa-solid fa-file-lines"></i></div>
-                                <h4 class="text-lg font-bold text-slate-900">SOP (Standar Operasional Prosedur)</h4>
-                                <p class="text-sm leading-relaxed">Standar Operasional Prosedur (SOP) adalah dokumen yang memuat langkah-langkah kerja baku, sistematis, dan terukur dalam pelaksanaan suatu kegiatan atau proses. SOP bertujuan untuk menjamin konsistensi, efisiensi, efektivitas, serta kualitas pelaksanaan kegiatan di seluruh unit kerja.</p>
-                            </div>
-
-                            <div class="p-6 bg-white rounded-2xl border border-slate-200 shadow-sm space-y-3">
-                                <div class="text-teal-600 text-2xl font-bold"><i class="fa-solid fa-table-list"></i></div>
-                                <h4 class="text-lg font-bold text-slate-900">Formulir Mutu</h4>
-                                <p class="text-sm leading-relaxed">Formulir adalah instrumen tertulis yang digunakan untuk mencatat, mendokumentasikan, dan memverifikasi pelaksanaan kegiatan sesuai standar dan SOP. Formulir berfungsi sebagai alat bukti objektif dalam proses monitoring, evaluasi, audit mutu, serta pengambilan keputusan.</p>
-                            </div>
-                        </div>
-
-                        <div class="mt-8 p-6 bg-gradient-to-r from-sky-900 to-blue-900 rounded-2xl text-white flex flex-col sm:flex-row justify-between items-center gap-4">
-                            <div>
-                                <h4 class="text-lg font-bold">Unduh Seluruh Dokumen Mutu di Google Drive</h4>
-                                <p class="text-sm text-sky-200">Akses repositori resmi dokumen kebijakan, standar, SOP, dan formulir mutu LPMI.</p>
-                            </div>
-                            <a href="https://drive.google.com/drive/folders/1-7mDzdzcnp3O5LbvQqCowtHqLetXU84O?usp=drive_link" target="_blank" class="px-5 py-2.5 rounded-xl bg-white text-sky-900 font-bold text-sm hover:bg-sky-100 transition whitespace-nowrap shadow">
-                                <i class="fa-brands fa-google-drive mr-2"></i> Buka Google Drive
+                        <div class="text-center">
+                            <a href="/profil#struktur" class="inline-flex items-center px-5 py-2.5 rounded-xl bg-cyan-700 text-white font-bold text-sm hover:bg-cyan-800 transition shadow-sm">
+                                <i class="fa-solid fa-users mr-2"></i> Lihat Daftar Personalia Lengkap
                             </a>
                         </div>
                     </div>
                 ',
             ],
             [
-                'slug' => 'halaman-ami',
-                'title' => 'Kebijakan Audit Mutu Internal (AMI) & Auditor',
-                'banner_image' => null,
-                'order_index' => 6,
+                'slug' => 'penelitian',
+                'title' => 'Bidang Penelitian & Hibah',
+                'banner_image' => '/storage/carousels/beranda-web-1.jpg',
+                'order_index' => 5,
                 'is_published' => true,
                 'content' => '
-                    <div class="space-y-10">
-                        <!-- 1. Kebijakan AMI Card -->
-                        <div class="p-6 sm:p-8 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
-                            <div class="flex items-center space-x-3 pb-3 border-b border-slate-100 dark:border-slate-800">
-                                <div class="w-10 h-10 rounded-xl bg-sky-50 dark:bg-sky-950/60 text-sky-600 dark:text-sky-400 flex items-center justify-center text-lg">
-                                    <i class="fa-solid fa-clipboard-check"></i>
-                                </div>
-                                <div>
-                                    <span class="text-xs font-bold uppercase tracking-wider text-sky-600 dark:text-sky-400">Penjaminan Mutu Internal</span>
-                                    <h3 class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white">Kebijakan AMI</h3>
-                                </div>
-                            </div>
-                            <p class="text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed">
-                                Kegiatan Audit Mutu Internal (AMI) merupakan bagian penting dari pelaksanaan sistem penjaminan mutu internal di STIKes Panti Waluya Malang yang bertujuan untuk menjamin dan mendorong peningkatan mutu secara berkelanjutan di lingkungan perguruan tinggi. Pelaksanaan AMI dilakukan secara berkelanjutan setiap satu tahun sekali secara terencana dan independen oleh auditor internal yang kompeten.
+                    <div class="space-y-8">
+                        <div class="p-6 bg-white rounded-2xl border border-slate-200 shadow-sm space-y-4">
+                            <h3 class="text-xl font-bold text-slate-900">Fokus Unggulan Penelitian</h3>
+                            <p class="text-slate-700 leading-relaxed">
+                                Mengacu pada Rencana Induk Penelitian (RIP) STIKES Panti Waluya Malang, kegiatan riset difokuskan pada pengembangan ilmu dan teknologi kesehatan terapan yang berkarakter kasih:
                             </p>
-                        </div>
-
-                        <!-- 2. Auditor Info & Table Card -->
-                        <div class="p-6 sm:p-8 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-6">
-                            <div class="flex items-center space-x-3 pb-3 border-b border-slate-100 dark:border-slate-800">
-                                <div class="w-10 h-10 rounded-xl bg-emerald-50 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400 flex items-center justify-center text-lg">
-                                    <i class="fa-solid fa-user-check"></i>
+                            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2">
+                                <div class="p-5 rounded-xl bg-cyan-50 border border-cyan-100 space-y-2">
+                                    <div class="text-cyan-700 text-xl"><i class="fa-solid fa-user-nurse"></i></div>
+                                    <h4 class="font-bold text-slate-900">Keperawatan Klinis & Komunitas</h4>
+                                    <p class="text-xs text-slate-600 leading-relaxed">Asuhan keperawatan geriatri, paliatif, gawat darurat, dan promosi kesehatan keluarga.</p>
                                 </div>
-                                <div>
-                                    <span class="text-xs font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">Kualifikasi Auditor Resmi</span>
-                                    <h3 class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white">Auditor Mutu Internal</h3>
+                                <div class="p-5 rounded-xl bg-emerald-50 border border-emerald-100 space-y-2">
+                                    <div class="text-emerald-700 text-xl"><i class="fa-solid fa-mortise-pestle"></i></div>
+                                    <h4 class="font-bold text-slate-900">Farmasi Bahan Alam & Klinis</h4>
+                                    <p class="text-xs text-slate-600 leading-relaxed">Formulasi sediaan herbal, standarisasi ekstrak tanaman obat, dan pelayanan farmasi komunitas.</p>
                                 </div>
-                            </div>
-                            <p class="text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed">
-                                Auditor AMI STIKes Panti Waluya malang adalah personel yang telah ditugaskan secara resmi oleh institusi untuk melaksanakan audit mutu internal di STIKes Panti Waluya Malang dengan kualifikasi yang telah diakui oleh LLDIKTI melalui kegiatan pelatihan dan memperoleh sertifikat sebagai Auditor AMI.
-                            </p>
-
-                            <!-- Tabel Daftar Auditor -->
-                            <div class="overflow-hidden rounded-xl border border-slate-200 dark:border-slate-700 shadow-sm">
-                                <div class="overflow-x-auto">
-                                    <table class="w-full text-left text-xs sm:text-sm">
-                                        <thead class="bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-slate-100 border-b border-slate-200 dark:border-slate-700 uppercase tracking-wider text-[11px] font-bold">
-                                            <tr>
-                                                <th scope="col" class="px-4 py-3.5 text-center w-16">No</th>
-                                                <th scope="col" class="px-6 py-3.5">Nama Auditor (Inisial)</th>
-                                                <th scope="col" class="px-6 py-3.5 text-center w-48">Sertifikat</th>
-                                            </tr>
-                                        </thead>
-                                        <tbody class="divide-y divide-slate-100 dark:divide-slate-800 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 font-medium">
-                                            <tr class="hover:bg-slate-50/70 dark:hover:bg-slate-800/50 transition">
-                                                <td class="px-4 py-3.5 text-center font-bold text-slate-500 dark:text-slate-400">1</td>
-                                                <td class="px-6 py-3.5 text-slate-900 dark:text-white font-semibold">
-                                                    Wisoedhanie Widi Anugrahati, S.K.M., M.Kes. <span class="text-xs text-sky-600 dark:text-sky-400 font-bold ml-1">(WWA)</span>
-                                                </td>
-                                                <td class="px-6 py-3.5 text-center">
-                                                    <a href="https://drive.google.com/file/d/1lPPyF-KPlH-ioYtU0RrmardkwFlRJAwL/view?usp=drive_link" target="_blank" rel="noopener noreferrer" class="inline-flex items-center space-x-1.5 px-3 py-1.5 rounded-lg text-xs font-bold bg-sky-50 dark:bg-sky-950/60 text-sky-700 dark:text-sky-300 border border-sky-200 dark:border-sky-800 hover:bg-sky-100 dark:hover:bg-sky-900 transition shadow-sm">
-                                                        <i class="fa-solid fa-certificate text-sky-500"></i>
-                                                        <span>Sertifikat Auditor</span>
-                                                        <i class="fa-solid fa-arrow-up-right-from-square text-[10px] ml-0.5 opacity-70"></i>
-                                                    </a>
-                                                </td>
-                                            </tr>
-                                            <tr class="hover:bg-slate-50/70 dark:hover:bg-slate-800/50 transition">
-                                                <td class="px-4 py-3.5 text-center font-bold text-slate-500 dark:text-slate-400">2</td>
-                                                <td class="px-6 py-3.5 text-slate-900 dark:text-white font-semibold">
-                                                    Ns. Oda Debora, S.Kep. <span class="text-xs text-sky-600 dark:text-sky-400 font-bold ml-1">(OD)</span>
-                                                </td>
-                                                <td class="px-6 py-3.5 text-center">
-                                                    <a href="https://drive.google.com/file/d/1XqX29AQaPM6SGWOr9__rTW8sm1petwQX/view?usp=drive_link" target="_blank" rel="noopener noreferrer" class="inline-flex items-center space-x-1.5 px-3 py-1.5 rounded-lg text-xs font-bold bg-sky-50 dark:bg-sky-950/60 text-sky-700 dark:text-sky-300 border border-sky-200 dark:border-sky-800 hover:bg-sky-100 dark:hover:bg-sky-900 transition shadow-sm">
-                                                        <i class="fa-solid fa-certificate text-sky-500"></i>
-                                                        <span>Sertifikat Auditor</span>
-                                                        <i class="fa-solid fa-arrow-up-right-from-square text-[10px] ml-0.5 opacity-70"></i>
-                                                    </a>
-                                                </td>
-                                            </tr>
-                                            <tr class="hover:bg-slate-50/70 dark:hover:bg-slate-800/50 transition">
-                                                <td class="px-4 py-3.5 text-center font-bold text-slate-500 dark:text-slate-400">3</td>
-                                                <td class="px-6 py-3.5 text-slate-900 dark:text-white font-semibold">
-                                                    Ns. Febrina Secsaria Handini, M.Kep. <span class="text-xs text-sky-600 dark:text-sky-400 font-bold ml-1">(FSH)</span>
-                                                </td>
-                                                <td class="px-6 py-3.5 text-center">
-                                                    <a href="https://drive.google.com/file/d/10RsN97EPmAKQ0EWuOMMvf2AtxTT9EFmZ/view?usp=drive_link" target="_blank" rel="noopener noreferrer" class="inline-flex items-center space-x-1.5 px-3 py-1.5 rounded-lg text-xs font-bold bg-sky-50 dark:bg-sky-950/60 text-sky-700 dark:text-sky-300 border border-sky-200 dark:border-sky-800 hover:bg-sky-100 dark:hover:bg-sky-900 transition shadow-sm">
-                                                        <i class="fa-solid fa-certificate text-sky-500"></i>
-                                                        <span>Sertifikat Auditor</span>
-                                                        <i class="fa-solid fa-arrow-up-right-from-square text-[10px] ml-0.5 opacity-70"></i>
-                                                    </a>
-                                                </td>
-                                            </tr>
-                                            <tr class="hover:bg-slate-50/70 dark:hover:bg-slate-800/50 transition">
-                                                <td class="px-4 py-3.5 text-center font-bold text-slate-500 dark:text-slate-400">4</td>
-                                                <td class="px-6 py-3.5 text-slate-900 dark:text-white font-semibold">
-                                                    Venny Kurnia Andika S.Si., M.Biotech <span class="text-xs text-sky-600 dark:text-sky-400 font-bold ml-1">(VKA)</span>
-                                                </td>
-                                                <td class="px-6 py-3.5 text-center">
-                                                    <a href="https://drive.google.com/file/d/1ZYx2WPSOxpWA6MipwObclYbXLVAL1j70/view?usp=drive_link" target="_blank" rel="noopener noreferrer" class="inline-flex items-center space-x-1.5 px-3 py-1.5 rounded-lg text-xs font-bold bg-sky-50 dark:bg-sky-950/60 text-sky-700 dark:text-sky-300 border border-sky-200 dark:border-sky-800 hover:bg-sky-100 dark:hover:bg-sky-900 transition shadow-sm">
-                                                        <i class="fa-solid fa-certificate text-sky-500"></i>
-                                                        <span>Sertifikat Auditor</span>
-                                                        <i class="fa-solid fa-arrow-up-right-from-square text-[10px] ml-0.5 opacity-70"></i>
-                                                    </a>
-                                                </td>
-                                            </tr>
-                                            <tr class="hover:bg-slate-50/70 dark:hover:bg-slate-800/50 transition">
-                                                <td class="px-4 py-3.5 text-center font-bold text-slate-500 dark:text-slate-400">5</td>
-                                                <td class="px-6 py-3.5 text-slate-900 dark:text-white font-semibold">
-                                                    Ns. Narita Diatanti, S.Kep. <span class="text-xs text-sky-600 dark:text-sky-400 font-bold ml-1">(ND)</span>
-                                                </td>
-                                                <td class="px-6 py-3.5 text-center">
-                                                    <a href="https://drive.google.com/file/d/1Smf3yrTfdWaigyKl-u03Qejp_5WMdZx1/view?usp=drive_link" target="_blank" rel="noopener noreferrer" class="inline-flex items-center space-x-1.5 px-3 py-1.5 rounded-lg text-xs font-bold bg-sky-50 dark:bg-sky-950/60 text-sky-700 dark:text-sky-300 border border-sky-200 dark:border-sky-800 hover:bg-sky-100 dark:hover:bg-sky-900 transition shadow-sm">
-                                                        <i class="fa-solid fa-certificate text-sky-500"></i>
-                                                        <span>Sertifikat Auditor</span>
-                                                        <i class="fa-solid fa-arrow-up-right-from-square text-[10px] ml-0.5 opacity-70"></i>
-                                                    </a>
-                                                </td>
-                                            </tr>
-                                            <tr class="hover:bg-slate-50/70 dark:hover:bg-slate-800/50 transition">
-                                                <td class="px-4 py-3.5 text-center font-bold text-slate-500 dark:text-slate-400">6</td>
-                                                <td class="px-6 py-3.5 text-slate-900 dark:text-white font-semibold">
-                                                    Atanasius Omega Dewantara, S.E <span class="text-xs text-sky-600 dark:text-sky-400 font-bold ml-1">(AOD)</span>
-                                                </td>
-                                                <td class="px-6 py-3.5 text-center">
-                                                    <a href="https://drive.google.com/file/d/1RimIVHpBpibbTpzPLuZr-8kY6QB9Khyk/view?usp=drive_link" target="_blank" rel="noopener noreferrer" class="inline-flex items-center space-x-1.5 px-3 py-1.5 rounded-lg text-xs font-bold bg-sky-50 dark:bg-sky-950/60 text-sky-700 dark:text-sky-300 border border-sky-200 dark:border-sky-800 hover:bg-sky-100 dark:hover:bg-sky-900 transition shadow-sm">
-                                                        <i class="fa-solid fa-certificate text-sky-500"></i>
-                                                        <span>Sertifikat Auditor</span>
-                                                        <i class="fa-solid fa-arrow-up-right-from-square text-[10px] ml-0.5 opacity-70"></i>
-                                                    </a>
-                                                </td>
-                                            </tr>
-                                            <tr class="hover:bg-slate-50/70 dark:hover:bg-slate-800/50 transition">
-                                                <td class="px-4 py-3.5 text-center font-bold text-slate-500 dark:text-slate-400">7</td>
-                                                <td class="px-6 py-3.5 text-slate-900 dark:text-white font-semibold">
-                                                    Wibowo, S.Kep., Ns., M.Biomed <span class="text-xs text-sky-600 dark:text-sky-400 font-bold ml-1">(W)</span>
-                                                </td>
-                                                <td class="px-6 py-3.5 text-center">
-                                                    <a href="https://drive.google.com/file/d/1voLOv7RenobVdXRHQyk6MweehVQKm2lS/view?usp=drive_link" target="_blank" rel="noopener noreferrer" class="inline-flex items-center space-x-1.5 px-3 py-1.5 rounded-lg text-xs font-bold bg-sky-50 dark:bg-sky-950/60 text-sky-700 dark:text-sky-300 border border-sky-200 dark:border-sky-800 hover:bg-sky-100 dark:hover:bg-sky-900 transition shadow-sm">
-                                                        <i class="fa-solid fa-certificate text-sky-500"></i>
-                                                        <span>Sertifikat Auditor</span>
-                                                        <i class="fa-solid fa-arrow-up-right-from-square text-[10px] ml-0.5 opacity-70"></i>
-                                                    </a>
-                                                </td>
-                                            </tr>
-                                        </tbody>
-                                    </table>
+                                <div class="p-5 rounded-xl bg-indigo-50 border border-indigo-100 space-y-2">
+                                    <div class="text-indigo-700 text-xl"><i class="fa-solid fa-laptop-medical"></i></div>
+                                    <h4 class="font-bold text-slate-900">Informatika & Rekam Medis</h4>
+                                    <p class="text-xs text-slate-600 leading-relaxed">Rekam Medis Elektronik (RME), integrasi SATUSEHAT, koding klinis, dan analitika data kesehatan.</p>
                                 </div>
                             </div>
                         </div>
 
-                        <!-- 3. Alur AMI Card -->
-                        <div class="p-6 sm:p-8 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
-                            <div class="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800">
-                                <div class="flex items-center space-x-3">
-                                    <div class="w-10 h-10 rounded-xl bg-amber-50 dark:bg-amber-950/60 text-amber-600 dark:text-amber-400 flex items-center justify-center text-lg">
-                                        <i class="fa-solid fa-diagram-project"></i>
-                                    </div>
-                                    <div>
-                                        <span class="text-xs font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400">Diagram Prosedur</span>
-                                        <h3 class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white">Alur AMI</h3>
-                                    </div>
-                                </div>
-                                <a href="/storage/ami/alur-ami.jpeg" target="_blank" rel="noopener noreferrer" class="hidden sm:inline-flex items-center space-x-1.5 px-3.5 py-1.5 rounded-lg text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition">
-                                    <i class="fa-solid fa-expand text-slate-500"></i>
-                                    <span>Lihat Ukuran Penuh</span>
-                                </a>
+                        <div class="p-6 bg-slate-900 text-white rounded-2xl flex flex-col sm:flex-row items-center justify-between gap-4">
+                            <div>
+                                <h4 class="text-lg font-bold">Siap Mengajukan Proposal Penelitian?</h4>
+                                <p class="text-sm text-slate-300">Unduh panduan & template resmi atau ajukan konsultasi hibah bersama tim LPPM.</p>
                             </div>
-                            <div class="rounded-xl overflow-hidden border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950">
-                                <a href="/storage/ami/alur-ami.jpeg" target="_blank" title="Klik untuk membuka diagram resolusi tinggi">
-                                    <img src="/storage/ami/alur-ami.jpeg" alt="Bagan Alur Audit Mutu Internal (AMI) STIKES Panti Waluya" class="w-full h-auto object-contain hover:scale-[1.01] transition duration-300" loading="lazy">
-                                </a>
-                            </div>
-                            <p class="text-xs text-slate-500 dark:text-slate-400 italic text-center">
-                                * Klik pada gambar alur untuk melihat diagram resolusi penuh dalam tab baru.
-                            </p>
-                        </div>
-
-                        <!-- 4. Laporan Hasil Audit Mutu per Program Studi -->
-                        <div class="p-6 sm:p-8 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-6">
-                            <div class="flex items-center space-x-3 pb-3 border-b border-slate-100 dark:border-slate-800">
-                                <div class="w-10 h-10 rounded-xl bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400 flex items-center justify-center text-lg">
-                                    <i class="fa-solid fa-folder-open"></i>
-                                </div>
-                                <div>
-                                    <span class="text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">Pusat Arsip Laporan</span>
-                                    <h3 class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white">Laporan Hasil Audit Mutu per Program Studi</h3>
-                                </div>
-                            </div>
-
-                            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-                                <a href="https://drive.google.com/drive/folders/12IkJCQb32-Vc8wV3BxxooY-jjQs3TVGo?usp=drive_link" target="_blank" rel="noopener noreferrer" class="p-5 bg-slate-50 dark:bg-slate-800/60 rounded-xl border border-slate-200 dark:border-slate-700 hover:border-emerald-500 dark:hover:border-emerald-500 hover:shadow-md transition text-center space-y-3 block group">
-                                    <div class="text-3xl text-emerald-600 dark:text-emerald-400 group-hover:scale-110 transition transform"><i class="fa-solid fa-file-pdf"></i></div>
-                                    <div>
-                                        <h5 class="font-bold text-slate-900 dark:text-white text-sm">AMI S1 Keperawatan</h5>
-                                        <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Laporan Hasil Audit Mutu</p>
-                                    </div>
-                                    <span class="inline-flex items-center text-[11px] font-bold text-emerald-600 dark:text-emerald-400 group-hover:underline">Buka Google Drive <i class="fa-solid fa-arrow-right ml-1 text-[9px]"></i></span>
-                                </a>
-
-                                <a href="https://drive.google.com/drive/folders/12IkJCQb32-Vc8wV3BxxooY-jjQs3TVGo?usp=drive_link" target="_blank" rel="noopener noreferrer" class="p-5 bg-slate-50 dark:bg-slate-800/60 rounded-xl border border-slate-200 dark:border-slate-700 hover:border-indigo-500 dark:hover:border-indigo-500 hover:shadow-md transition text-center space-y-3 block group">
-                                    <div class="text-3xl text-indigo-600 dark:text-indigo-400 group-hover:scale-110 transition transform"><i class="fa-solid fa-file-pdf"></i></div>
-                                    <div>
-                                        <h5 class="font-bold text-slate-900 dark:text-white text-sm">AMI S1 Farmasi</h5>
-                                        <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Laporan Hasil Audit Mutu</p>
-                                    </div>
-                                    <span class="inline-flex items-center text-[11px] font-bold text-indigo-600 dark:text-indigo-400 group-hover:underline">Buka Google Drive <i class="fa-solid fa-arrow-right ml-1 text-[9px]"></i></span>
-                                </a>
-
-                                <a href="https://drive.google.com/drive/folders/12IkJCQb32-Vc8wV3BxxooY-jjQs3TVGo?usp=drive_link" target="_blank" rel="noopener noreferrer" class="p-5 bg-slate-50 dark:bg-slate-800/60 rounded-xl border border-slate-200 dark:border-slate-700 hover:border-amber-500 dark:hover:border-amber-500 hover:shadow-md transition text-center space-y-3 block group">
-                                    <div class="text-3xl text-amber-600 dark:text-amber-400 group-hover:scale-110 transition transform"><i class="fa-solid fa-file-pdf"></i></div>
-                                    <div>
-                                        <h5 class="font-bold text-slate-900 dark:text-white text-sm">AMI D4 MIK</h5>
-                                        <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Laporan Hasil Audit Mutu</p>
-                                    </div>
-                                    <span class="inline-flex items-center text-[11px] font-bold text-amber-600 dark:text-amber-400 group-hover:underline">Buka Google Drive <i class="fa-solid fa-arrow-right ml-1 text-[9px]"></i></span>
-                                </a>
-                            </div>
+                            <a href="/layanan/pengajuan-hibah-penelitian" class="px-5 py-2.5 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white font-bold text-sm transition whitespace-nowrap">
+                                Alur Pengajuan Hibah
+                            </a>
                         </div>
                     </div>
                 ',
             ],
             [
-                'slug' => 'kebijakan-ami',
-                'title' => 'Kebijakan Audit Mutu Internal (AMI) & Auditor',
-                'banner_image' => null,
+                'slug' => 'pengabdian-masyarakat',
+                'title' => 'Bidang Pengabdian kepada Masyarakat',
+                'banner_image' => '/storage/carousels/beranda-web-2.jpg',
                 'order_index' => 6,
                 'is_published' => true,
                 'content' => '
-                    <div class="space-y-10">
-                        <!-- 1. Kebijakan AMI Card -->
-                        <div class="p-6 sm:p-8 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
-                            <div class="flex items-center space-x-3 pb-3 border-b border-slate-100 dark:border-slate-800">
-                                <div class="w-10 h-10 rounded-xl bg-sky-50 dark:bg-sky-950/60 text-sky-600 dark:text-sky-400 flex items-center justify-center text-lg">
-                                    <i class="fa-solid fa-clipboard-check"></i>
-                                </div>
-                                <div>
-                                    <span class="text-xs font-bold uppercase tracking-wider text-sky-600 dark:text-sky-400">Penjaminan Mutu Internal</span>
-                                    <h3 class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white">Kebijakan AMI</h3>
-                                </div>
-                            </div>
-                            <p class="text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed">
-                                Kegiatan Audit Mutu Internal (AMI) merupakan bagian penting dari pelaksanaan sistem penjaminan mutu internal di STIKes Panti Waluya Malang yang bertujuan untuk menjamin dan mendorong peningkatan mutu secara berkelanjutan di lingkungan perguruan tinggi. Pelaksanaan AMI dilakukan secara berkelanjutan setiap satu tahun sekali secara terencana dan independen oleh auditor internal yang kompeten.
+                    <div class="space-y-8">
+                        <div class="p-6 bg-white rounded-2xl border border-slate-200 shadow-sm space-y-4">
+                            <h3 class="text-xl font-bold text-slate-900">Program Pengabdian kepada Masyarakat</h3>
+                            <p class="text-slate-700 leading-relaxed">
+                                Kegiatan Pengabdian kepada Masyarakat (Pengmas) di STIKES Panti Waluya Malang merupakan wujud hilirisasi hasil penelitian ke tengah masyarakat melalui pendekatan promotif, preventif, dan pemberdayaan kader kesehatan.
                             </p>
-                        </div>
-
-                        <!-- 2. Auditor Info & Table Card -->
-                        <div class="p-6 sm:p-8 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-6">
-                            <div class="flex items-center space-x-3 pb-3 border-b border-slate-100 dark:border-slate-800">
-                                <div class="w-10 h-10 rounded-xl bg-emerald-50 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400 flex items-center justify-center text-lg">
-                                    <i class="fa-solid fa-user-check"></i>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
+                                <div class="p-5 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+                                    <h4 class="font-bold text-slate-900"><i class="fa-solid fa-house-medical text-cyan-700 mr-2"></i> Desa & Kelurahan Binaan</h4>
+                                    <p class="text-xs text-slate-600 leading-relaxed">Program pendampingan berkelanjutan bersama puskesmas, posyandu lansia, dan kader kesehatan desa.</p>
                                 </div>
-                                <div>
-                                    <span class="text-xs font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">Kualifikasi Auditor Resmi</span>
-                                    <h3 class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white">Auditor Mutu Internal</h3>
-                                </div>
-                            </div>
-                            <p class="text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed">
-                                Auditor AMI STIKes Panti Waluya malang adalah personel yang telah ditugaskan secara resmi oleh institusi untuk melaksanakan audit mutu internal di STIKes Panti Waluya Malang dengan kualifikasi yang telah diakui oleh LLDIKTI melalui kegiatan pelatihan dan memperoleh sertifikat sebagai Auditor AMI.
-                            </p>
-
-                            <!-- Tabel Daftar Auditor -->
-                            <div class="overflow-hidden rounded-xl border border-slate-200 dark:border-slate-700 shadow-sm">
-                                <div class="overflow-x-auto">
-                                    <table class="w-full text-left text-xs sm:text-sm">
-                                        <thead class="bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-slate-100 border-b border-slate-200 dark:border-slate-700 uppercase tracking-wider text-[11px] font-bold">
-                                            <tr>
-                                                <th scope="col" class="px-4 py-3.5 text-center w-16">No</th>
-                                                <th scope="col" class="px-6 py-3.5">Nama Auditor (Inisial)</th>
-                                                <th scope="col" class="px-6 py-3.5 text-center w-48">Sertifikat</th>
-                                            </tr>
-                                        </thead>
-                                        <tbody class="divide-y divide-slate-100 dark:divide-slate-800 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 font-medium">
-                                            <tr class="hover:bg-slate-50/70 dark:hover:bg-slate-800/50 transition">
-                                                <td class="px-4 py-3.5 text-center font-bold text-slate-500 dark:text-slate-400">1</td>
-                                                <td class="px-6 py-3.5 text-slate-900 dark:text-white font-semibold">
-                                                    Wisoedhanie Widi Anugrahati, S.K.M., M.Kes. <span class="text-xs text-sky-600 dark:text-sky-400 font-bold ml-1">(WWA)</span>
-                                                </td>
-                                                <td class="px-6 py-3.5 text-center">
-                                                    <a href="https://drive.google.com/file/d/1lPPyF-KPlH-ioYtU0RrmardkwFlRJAwL/view?usp=drive_link" target="_blank" rel="noopener noreferrer" class="inline-flex items-center space-x-1.5 px-3 py-1.5 rounded-lg text-xs font-bold bg-sky-50 dark:bg-sky-950/60 text-sky-700 dark:text-sky-300 border border-sky-200 dark:border-sky-800 hover:bg-sky-100 dark:hover:bg-sky-900 transition shadow-sm">
-                                                        <i class="fa-solid fa-certificate text-sky-500"></i>
-                                                        <span>Sertifikat Auditor</span>
-                                                        <i class="fa-solid fa-arrow-up-right-from-square text-[10px] ml-0.5 opacity-70"></i>
-                                                    </a>
-                                                </td>
-                                            </tr>
-                                            <tr class="hover:bg-slate-50/70 dark:hover:bg-slate-800/50 transition">
-                                                <td class="px-4 py-3.5 text-center font-bold text-slate-500 dark:text-slate-400">2</td>
-                                                <td class="px-6 py-3.5 text-slate-900 dark:text-white font-semibold">
-                                                    Ns. Oda Debora, S.Kep. <span class="text-xs text-sky-600 dark:text-sky-400 font-bold ml-1">(OD)</span>
-                                                </td>
-                                                <td class="px-6 py-3.5 text-center">
-                                                    <a href="https://drive.google.com/file/d/1XqX29AQaPM6SGWOr9__rTW8sm1petwQX/view?usp=drive_link" target="_blank" rel="noopener noreferrer" class="inline-flex items-center space-x-1.5 px-3 py-1.5 rounded-lg text-xs font-bold bg-sky-50 dark:bg-sky-950/60 text-sky-700 dark:text-sky-300 border border-sky-200 dark:border-sky-800 hover:bg-sky-100 dark:hover:bg-sky-900 transition shadow-sm">
-                                                        <i class="fa-solid fa-certificate text-sky-500"></i>
-                                                        <span>Sertifikat Auditor</span>
-                                                        <i class="fa-solid fa-arrow-up-right-from-square text-[10px] ml-0.5 opacity-70"></i>
-                                                    </a>
-                                                </td>
-                                            </tr>
-                                            <tr class="hover:bg-slate-50/70 dark:hover:bg-slate-800/50 transition">
-                                                <td class="px-4 py-3.5 text-center font-bold text-slate-500 dark:text-slate-400">3</td>
-                                                <td class="px-6 py-3.5 text-slate-900 dark:text-white font-semibold">
-                                                    Ns. Febrina Secsaria Handini, M.Kep. <span class="text-xs text-sky-600 dark:text-sky-400 font-bold ml-1">(FSH)</span>
-                                                </td>
-                                                <td class="px-6 py-3.5 text-center">
-                                                    <a href="https://drive.google.com/file/d/10RsN97EPmAKQ0EWuOMMvf2AtxTT9EFmZ/view?usp=drive_link" target="_blank" rel="noopener noreferrer" class="inline-flex items-center space-x-1.5 px-3 py-1.5 rounded-lg text-xs font-bold bg-sky-50 dark:bg-sky-950/60 text-sky-700 dark:text-sky-300 border border-sky-200 dark:border-sky-800 hover:bg-sky-100 dark:hover:bg-sky-900 transition shadow-sm">
-                                                        <i class="fa-solid fa-certificate text-sky-500"></i>
-                                                        <span>Sertifikat Auditor</span>
-                                                        <i class="fa-solid fa-arrow-up-right-from-square text-[10px] ml-0.5 opacity-70"></i>
-                                                    </a>
-                                                </td>
-                                            </tr>
-                                            <tr class="hover:bg-slate-50/70 dark:hover:bg-slate-800/50 transition">
-                                                <td class="px-4 py-3.5 text-center font-bold text-slate-500 dark:text-slate-400">4</td>
-                                                <td class="px-6 py-3.5 text-slate-900 dark:text-white font-semibold">
-                                                    Venny Kurnia Andika S.Si., M.Biotech <span class="text-xs text-sky-600 dark:text-sky-400 font-bold ml-1">(VKA)</span>
-                                                </td>
-                                                <td class="px-6 py-3.5 text-center">
-                                                    <a href="https://drive.google.com/file/d/1ZYx2WPSOxpWA6MipwObclYbXLVAL1j70/view?usp=drive_link" target="_blank" rel="noopener noreferrer" class="inline-flex items-center space-x-1.5 px-3 py-1.5 rounded-lg text-xs font-bold bg-sky-50 dark:bg-sky-950/60 text-sky-700 dark:text-sky-300 border border-sky-200 dark:border-sky-800 hover:bg-sky-100 dark:hover:bg-sky-900 transition shadow-sm">
-                                                        <i class="fa-solid fa-certificate text-sky-500"></i>
-                                                        <span>Sertifikat Auditor</span>
-                                                        <i class="fa-solid fa-arrow-up-right-from-square text-[10px] ml-0.5 opacity-70"></i>
-                                                    </a>
-                                                </td>
-                                            </tr>
-                                            <tr class="hover:bg-slate-50/70 dark:hover:bg-slate-800/50 transition">
-                                                <td class="px-4 py-3.5 text-center font-bold text-slate-500 dark:text-slate-400">5</td>
-                                                <td class="px-6 py-3.5 text-slate-900 dark:text-white font-semibold">
-                                                    Ns. Narita Diatanti, S.Kep. <span class="text-xs text-sky-600 dark:text-sky-400 font-bold ml-1">(ND)</span>
-                                                </td>
-                                                <td class="px-6 py-3.5 text-center">
-                                                    <a href="https://drive.google.com/file/d/1Smf3yrTfdWaigyKl-u03Qejp_5WMdZx1/view?usp=drive_link" target="_blank" rel="noopener noreferrer" class="inline-flex items-center space-x-1.5 px-3 py-1.5 rounded-lg text-xs font-bold bg-sky-50 dark:bg-sky-950/60 text-sky-700 dark:text-sky-300 border border-sky-200 dark:border-sky-800 hover:bg-sky-100 dark:hover:bg-sky-900 transition shadow-sm">
-                                                        <i class="fa-solid fa-certificate text-sky-500"></i>
-                                                        <span>Sertifikat Auditor</span>
-                                                        <i class="fa-solid fa-arrow-up-right-from-square text-[10px] ml-0.5 opacity-70"></i>
-                                                    </a>
-                                                </td>
-                                            </tr>
-                                            <tr class="hover:bg-slate-50/70 dark:hover:bg-slate-800/50 transition">
-                                                <td class="px-4 py-3.5 text-center font-bold text-slate-500 dark:text-slate-400">6</td>
-                                                <td class="px-6 py-3.5 text-slate-900 dark:text-white font-semibold">
-                                                    Atanasius Omega Dewantara, S.E <span class="text-xs text-sky-600 dark:text-sky-400 font-bold ml-1">(AOD)</span>
-                                                </td>
-                                                <td class="px-6 py-3.5 text-center">
-                                                    <a href="https://drive.google.com/file/d/1RimIVHpBpibbTpzPLuZr-8kY6QB9Khyk/view?usp=drive_link" target="_blank" rel="noopener noreferrer" class="inline-flex items-center space-x-1.5 px-3 py-1.5 rounded-lg text-xs font-bold bg-sky-50 dark:bg-sky-950/60 text-sky-700 dark:text-sky-300 border border-sky-200 dark:border-sky-800 hover:bg-sky-100 dark:hover:bg-sky-900 transition shadow-sm">
-                                                        <i class="fa-solid fa-certificate text-sky-500"></i>
-                                                        <span>Sertifikat Auditor</span>
-                                                        <i class="fa-solid fa-arrow-up-right-from-square text-[10px] ml-0.5 opacity-70"></i>
-                                                    </a>
-                                                </td>
-                                            </tr>
-                                            <tr class="hover:bg-slate-50/70 dark:hover:bg-slate-800/50 transition">
-                                                <td class="px-4 py-3.5 text-center font-bold text-slate-500 dark:text-slate-400">7</td>
-                                                <td class="px-6 py-3.5 text-slate-900 dark:text-white font-semibold">
-                                                    Wibowo, S.Kep., Ns., M.Biomed <span class="text-xs text-sky-600 dark:text-sky-400 font-bold ml-1">(W)</span>
-                                                </td>
-                                                <td class="px-6 py-3.5 text-center">
-                                                    <a href="https://drive.google.com/file/d/1voLOv7RenobVdXRHQyk6MweehVQKm2lS/view?usp=drive_link" target="_blank" rel="noopener noreferrer" class="inline-flex items-center space-x-1.5 px-3 py-1.5 rounded-lg text-xs font-bold bg-sky-50 dark:bg-sky-950/60 text-sky-700 dark:text-sky-300 border border-sky-200 dark:border-sky-800 hover:bg-sky-100 dark:hover:bg-sky-900 transition shadow-sm">
-                                                        <i class="fa-solid fa-certificate text-sky-500"></i>
-                                                        <span>Sertifikat Auditor</span>
-                                                        <i class="fa-solid fa-arrow-up-right-from-square text-[10px] ml-0.5 opacity-70"></i>
-                                                    </a>
-                                                </td>
-                                            </tr>
-                                        </tbody>
-                                    </table>
+                                <div class="p-5 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+                                    <h4 class="font-bold text-slate-900"><i class="fa-solid fa-people-group text-emerald-600 mr-2"></i> Pengmas Berbasis Ipteks & Riset</h4>
+                                    <p class="text-xs text-slate-600 leading-relaxed">Penerapan teknologi tepat guna, edukasi obat (DAGUSIBU), dan digitalisasi administrasi faskes mitra.</p>
                                 </div>
                             </div>
                         </div>
 
-                        <!-- 3. Alur AMI Card -->
-                        <div class="p-6 sm:p-8 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
-                            <div class="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800">
-                                <div class="flex items-center space-x-3">
-                                    <div class="w-10 h-10 rounded-xl bg-amber-50 dark:bg-amber-950/60 text-amber-600 dark:text-amber-400 flex items-center justify-center text-lg">
-                                        <i class="fa-solid fa-diagram-project"></i>
-                                    </div>
-                                    <div>
-                                        <span class="text-xs font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400">Diagram Prosedur</span>
-                                        <h3 class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white">Alur AMI</h3>
-                                    </div>
-                                </div>
-                                <a href="/storage/ami/alur-ami.jpeg" target="_blank" rel="noopener noreferrer" class="hidden sm:inline-flex items-center space-x-1.5 px-3.5 py-1.5 rounded-lg text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition">
-                                    <i class="fa-solid fa-expand text-slate-500"></i>
-                                    <span>Lihat Ukuran Penuh</span>
-                                </a>
+                        <div class="p-6 bg-cyan-800 text-white rounded-2xl flex flex-col sm:flex-row items-center justify-between gap-4">
+                            <div>
+                                <h4 class="text-lg font-bold">Ajukan Program Pengabdian Masyarakat</h4>
+                                <p class="text-sm text-cyan-100">Lihat persyaratan mitra, prosedur pengajuan, dan luaran wajib pengmas.</p>
                             </div>
-                            <div class="rounded-xl overflow-hidden border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950">
-                                <a href="/storage/ami/alur-ami.jpeg" target="_blank" title="Klik untuk membuka diagram resolusi tinggi">
-                                    <img src="/storage/ami/alur-ami.jpeg" alt="Bagan Alur Audit Mutu Internal (AMI) STIKES Panti Waluya" class="w-full h-auto object-contain hover:scale-[1.01] transition duration-300" loading="lazy">
-                                </a>
-                            </div>
-                            <p class="text-xs text-slate-500 dark:text-slate-400 italic text-center">
-                                * Klik pada gambar alur untuk melihat diagram resolusi penuh dalam tab baru.
-                            </p>
-                        </div>
-
-                        <!-- 4. Laporan Hasil Audit Mutu per Program Studi -->
-                        <div class="p-6 sm:p-8 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-6">
-                            <div class="flex items-center space-x-3 pb-3 border-b border-slate-100 dark:border-slate-800">
-                                <div class="w-10 h-10 rounded-xl bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400 flex items-center justify-center text-lg">
-                                    <i class="fa-solid fa-folder-open"></i>
-                                </div>
-                                <div>
-                                    <span class="text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">Pusat Arsip Laporan</span>
-                                    <h3 class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white">Laporan Hasil Audit Mutu per Program Studi</h3>
-                                </div>
-                            </div>
-
-                            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-                                <a href="https://drive.google.com/drive/folders/12IkJCQb32-Vc8wV3BxxooY-jjQs3TVGo?usp=drive_link" target="_blank" rel="noopener noreferrer" class="p-5 bg-slate-50 dark:bg-slate-800/60 rounded-xl border border-slate-200 dark:border-slate-700 hover:border-emerald-500 dark:hover:border-emerald-500 hover:shadow-md transition text-center space-y-3 block group">
-                                    <div class="text-3xl text-emerald-600 dark:text-emerald-400 group-hover:scale-110 transition transform"><i class="fa-solid fa-file-pdf"></i></div>
-                                    <div>
-                                        <h5 class="font-bold text-slate-900 dark:text-white text-sm">AMI S1 Keperawatan</h5>
-                                        <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Laporan Hasil Audit Mutu</p>
-                                    </div>
-                                    <span class="inline-flex items-center text-[11px] font-bold text-emerald-600 dark:text-emerald-400 group-hover:underline">Buka Google Drive <i class="fa-solid fa-arrow-right ml-1 text-[9px]"></i></span>
-                                </a>
-
-                                <a href="https://drive.google.com/drive/folders/12IkJCQb32-Vc8wV3BxxooY-jjQs3TVGo?usp=drive_link" target="_blank" rel="noopener noreferrer" class="p-5 bg-slate-50 dark:bg-slate-800/60 rounded-xl border border-slate-200 dark:border-slate-700 hover:border-indigo-500 dark:hover:border-indigo-500 hover:shadow-md transition text-center space-y-3 block group">
-                                    <div class="text-3xl text-indigo-600 dark:text-indigo-400 group-hover:scale-110 transition transform"><i class="fa-solid fa-file-pdf"></i></div>
-                                    <div>
-                                        <h5 class="font-bold text-slate-900 dark:text-white text-sm">AMI S1 Farmasi</h5>
-                                        <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Laporan Hasil Audit Mutu</p>
-                                    </div>
-                                    <span class="inline-flex items-center text-[11px] font-bold text-indigo-600 dark:text-indigo-400 group-hover:underline">Buka Google Drive <i class="fa-solid fa-arrow-right ml-1 text-[9px]"></i></span>
-                                </a>
-
-                                <a href="https://drive.google.com/drive/folders/12IkJCQb32-Vc8wV3BxxooY-jjQs3TVGo?usp=drive_link" target="_blank" rel="noopener noreferrer" class="p-5 bg-slate-50 dark:bg-slate-800/60 rounded-xl border border-slate-200 dark:border-slate-700 hover:border-amber-500 dark:hover:border-amber-500 hover:shadow-md transition text-center space-y-3 block group">
-                                    <div class="text-3xl text-amber-600 dark:text-amber-400 group-hover:scale-110 transition transform"><i class="fa-solid fa-file-pdf"></i></div>
-                                    <div>
-                                        <h5 class="font-bold text-slate-900 dark:text-white text-sm">AMI D4 MIK</h5>
-                                        <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Laporan Hasil Audit Mutu</p>
-                                    </div>
-                                    <span class="inline-flex items-center text-[11px] font-bold text-amber-600 dark:text-amber-400 group-hover:underline">Buka Google Drive <i class="fa-solid fa-arrow-right ml-1 text-[9px]"></i></span>
-                                </a>
-                            </div>
+                            <a href="/layanan/pengajuan-pengabdian-masyarakat" class="px-5 py-2.5 rounded-xl bg-white text-cyan-900 font-bold text-sm hover:bg-cyan-50 transition whitespace-nowrap">
+                                Panduan Pengmas
+                            </a>
                         </div>
                     </div>
                 ',
             ],
             [
-                'slug' => 'akred-regulasi',
-                'title' => 'Akreditasi & Regulasi',
-                'banner_image' => null,
+                'slug' => 'komite-etik-kepk',
+                'title' => 'Komite Etik Penelitian Kesehatan (KEPK)',
+                'banner_image' => '/storage/carousels/beranda-web-3.jpg',
                 'order_index' => 7,
                 'is_published' => true,
                 'content' => '
                     <div class="space-y-8">
-                        <div>
-                            <h3 class="text-xl font-bold text-slate-900 mb-4 border-b pb-2">Sertifikat Akreditasi Institusi & Program Studi</h3>
-                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                                <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm space-y-2">
-                                    <img src="/storage/akreditasi/sertifikat-akreditasi-ban-pt-2025.jpg" alt="Sertifikat Akreditasi BAN-PT" class="w-full h-56 object-cover rounded-lg border">
-                                    <h5 class="font-bold text-slate-900 text-sm pt-2">Sertifikat Akreditasi STIKES Panti Waluya Malang</h5>
-                                    <p class="text-xs text-slate-500">Badan Akreditasi Nasional Perguruan Tinggi (BAN-PT)</p>
+                        <div class="p-6 bg-white rounded-2xl border border-slate-200 shadow-sm space-y-4">
+                            <h3 class="text-xl font-bold text-slate-900">Tentang KEPK STIKES Panti Waluya Malang</h3>
+                            <p class="text-slate-700 leading-relaxed">
+                                Komite Etik Penelitian Kesehatan (KEPK) bertugas melakukan telaah etik terhadap protokol penelitian kesehatan yang melibatkan subjek manusia maupun hewan coba untuk melindungi hak, keselamatan, dan kesejahteraan subjek penelitian serta menjamin validitas ilmiah riset.
+                            </p>
+                            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2">
+                                <div class="p-4 rounded-xl bg-emerald-50 border border-emerald-200">
+                                    <div class="font-bold text-emerald-900 text-sm">1. Exempt (Bebas Telaah)</div>
+                                    <p class="text-xs text-slate-600 mt-1">Penelitian dengan risiko minimal tanpa data identitas sensitif responden.</p>
                                 </div>
-
-                                <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm space-y-2">
-                                    <img src="/storage/akreditasi/sertifikat-ners.png" alt="Sertifikat Akreditasi Ners" class="w-full h-56 object-cover rounded-lg border">
-                                    <h5 class="font-bold text-slate-900 text-sm pt-2">Sertifikat Akreditasi Program Studi Profesi Ners</h5>
-                                    <p class="text-xs text-slate-500">LAM-PTKes</p>
+                                <div class="p-4 rounded-xl bg-amber-50 border border-amber-200">
+                                    <div class="font-bold text-amber-900 text-sm">2. Expedited (Telaah Cepat)</div>
+                                    <p class="text-xs text-slate-600 mt-1">Penelitian risiko rendah dengan prosedur pengumpulan data non-invasif.</p>
                                 </div>
-
-                                <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm space-y-2">
-                                    <img src="/storage/akreditasi/sertifikat-farmasi.png" alt="Sertifikat Akreditasi S1 Farmasi" class="w-full h-56 object-cover rounded-lg border">
-                                    <h5 class="font-bold text-slate-900 text-sm pt-2">Sertifikat Akreditasi Program Studi S1 Farmasi</h5>
-                                    <p class="text-xs text-slate-500">LAM-PTKes</p>
-                                </div>
-
-                                <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm space-y-2">
-                                    <img src="/storage/akreditasi/sertifikat-mik.png" alt="Sertifikat Akreditasi DIV MIK" class="w-full h-56 object-cover rounded-lg border">
-                                    <h5 class="font-bold text-slate-900 text-sm pt-2">Sertifikat Akreditasi Program Studi DIV Manajemen Informasi Kesehatan</h5>
-                                    <p class="text-xs text-slate-500">LAM-PTKes</p>
+                                <div class="p-4 rounded-xl bg-rose-50 border border-rose-200">
+                                    <div class="font-bold text-rose-900 text-sm">3. Full Board (Telaah Penuh)</div>
+                                    <p class="text-xs text-slate-600 mt-1">Penelitian intervensi klinis atau melibatkan kelompok rentan.</p>
                                 </div>
                             </div>
                         </div>
 
-                        <div class="p-6 bg-slate-50 rounded-2xl border border-slate-200">
-                            <h3 class="text-lg font-bold text-slate-900 mb-3">Regulasi Penjaminan Mutu</h3>
-                            <a href="https://drive.google.com/file/d/1-A6PSNdCXQHzeZtv6m5NBZertxHx0ZOb/view?usp=sharing" target="_blank" class="inline-flex items-center text-sky-700 font-bold hover:underline">
-                                <i class="fa-solid fa-file-pdf mr-2 text-red-600 text-lg"></i> Permendiktisaintek No 39 Tahun 2025 tentang Penjaminan Mutu Pendidikan Tinggi
-                            </a>
+                        <div class="p-6 bg-white rounded-2xl border border-slate-200 shadow-sm space-y-3">
+                            <h4 class="text-lg font-bold text-slate-900">Kelengkapan Berkas Pengajuan Ethical Clearance</h4>
+                            <ul class="list-disc list-inside space-y-2 text-sm text-slate-700">
+                                <li>Formulir Pengajuan Kaji Etik Penelitian Kesehatan.</li>
+                                <li>Protokol penelitian lengkap (Bab 1–3) dan instrumen/kuesioner penelitian.</li>
+                                <li>Naskah Penjelasan Sebelum Persetujuan (PSP) dan lembar Informed Consent.</li>
+                                <li>Biodata peneliti utama dan anggota peneliti.</li>
+                            </ul>
                         </div>
                     </div>
                 ',
             ],
             [
-                'slug' => 'laporansurveykepuasan-2',
-                'title' => 'Laporan Survei Kepuasan',
-                'banner_image' => '/storage/carousels/beranda-web-1.jpg',
+                'slug' => 'sentra-hki-publikasi',
+                'title' => 'Sentra HKI & Publikasi Ilmiah',
+                'banner_image' => '/storage/carousels/beranda-web-4.jpg',
                 'order_index' => 8,
                 'is_published' => true,
                 'content' => '
-                    <div class="space-y-6">
-                        <p class="text-slate-700 leading-relaxed">
-                            LPMI menyelenggarakan survei kepuasan civitas akademika dan mitra secara berkala untuk mengevaluasi kinerja layanan institusi dan mendukung perbaikan berkelanjutan.
-                        </p>
-                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-                            <a href="https://forms.gle/34r6wctMrXQpfA45A" target="_blank" class="p-5 bg-white rounded-xl border border-slate-200 hover:border-sky-500 transition shadow-sm block">
-                                <div class="text-sky-600 text-2xl mb-2"><i class="fa-solid fa-user-tie"></i></div>
-                                <h5 class="font-bold text-slate-900 text-sm">Survei Kepuasan Dosen</h5>
-                                <p class="text-xs text-slate-500">Isi kuesioner layanan dosen</p>
-                            </a>
-
-                            <a href="https://forms.gle/WmXDkgTMayNVpz6L6" target="_blank" class="p-5 bg-white rounded-xl border border-slate-200 hover:border-sky-500 transition shadow-sm block">
-                                <div class="text-emerald-600 text-2xl mb-2"><i class="fa-solid fa-id-card-clip"></i></div>
-                                <h5 class="font-bold text-slate-900 text-sm">Survei Kepuasan Tendik</h5>
-                                <p class="text-xs text-slate-500">Isi kuesioner tenaga kependidikan</p>
-                            </a>
-
-                            <a href="/halaman/kuesioner-mahasiswa" class="p-5 bg-white rounded-xl border border-slate-200 hover:border-sky-500 transition shadow-sm block">
-                                <div class="text-indigo-600 text-2xl mb-2"><i class="fa-solid fa-graduation-cap"></i></div>
-                                <h5 class="font-bold text-slate-900 text-sm">Survei Kepuasan Mahasiswa</h5>
-                                <p class="text-xs text-slate-500">Isi kuesioner kepuasan mahasiswa</p>
-                            </a>
-
-                            <a href="https://drive.google.com/drive/folders/1IQ3r6WrJU3nIOpVLrHLzXzjP-_2NcVSH?usp=drive_link" target="_blank" class="p-5 bg-white rounded-xl border border-slate-200 hover:border-sky-500 transition shadow-sm block">
-                                <div class="text-amber-600 text-2xl mb-2"><i class="fa-solid fa-folder-open"></i></div>
-                                <h5 class="font-bold text-slate-900 text-sm">Laporan Hasil Survei (Drive)</h5>
-                                <p class="text-xs text-slate-500">Unduh arsip laporan tahunan survei</p>
-                            </a>
-                        </div>
-                    </div>
-                ',
-            ],
-            [
-                'slug' => 'kuesioner-mahasiswa',
-                'title' => 'Kuesioner Mahasiswa',
-                'banner_image' => '/storage/carousels/beranda-web-2.jpg',
-                'order_index' => 9,
-                'is_published' => true,
-                'content' => '
-                    <div class="space-y-6">
-                        <div class="p-6 bg-sky-50 rounded-2xl border border-sky-200">
-                            <h4 class="font-bold text-sky-950 mb-2">Penilaian Terhadap STIKes Panti Waluya Malang</h4>
-                            <p class="text-sm text-sky-800 leading-relaxed">
-                                Dimohon mahasiswa/i aktif STIKES Panti Waluya Malang untuk mengisi kuesioner kepuasan pelayanan guna meningkatkan mutu pembelajaran, sarana prasarana, dan administrasi kampus.
-                            </p>
-                        </div>
-                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                            <a href="https://s.surveyplanet.com/X1R6hKKKW" target="_blank" class="p-5 bg-white rounded-xl border border-slate-200 hover:border-sky-500 transition shadow-sm flex items-center space-x-3">
-                                <i class="fa-solid fa-clipboard-question text-sky-600 text-2xl"></i>
-                                <div>
-                                    <h5 class="font-bold text-slate-900 text-sm">Kuesioner Kepuasan Layanan Mahasiswa</h5>
-                                    <p class="text-xs text-slate-500">Buka SurveyPlanet</p>
-                                </div>
-                            </a>
-                        </div>
-                    </div>
-                ',
-            ],
-            [
-                'slug' => 'kuesioner-dosen',
-                'title' => 'Kuesioner Dosen',
-                'banner_image' => '/storage/carousels/beranda-web-3.jpg',
-                'order_index' => 10,
-                'is_published' => true,
-                'content' => '
-                    <div class="space-y-6">
-                        <div class="p-6 bg-emerald-50 rounded-2xl border border-emerald-200">
-                            <h4 class="font-bold text-emerald-950 mb-2">Penilaian Layanan Civitas Dosen</h4>
-                            <p class="text-sm text-emerald-800 leading-relaxed">
-                                Kuesioner ini bertujuan untuk mengukur tingkat kepuasan dosen terhadap pengelolaan institusi, sarana laboratorium, dan dukungan tridharma perguruan tinggi.
-                            </p>
-                        </div>
-                        <a href="https://forms.gle/34r6wctMrXQpfA45A" target="_blank" class="inline-flex items-center px-6 py-3 bg-emerald-600 text-white font-bold rounded-xl hover:bg-emerald-700 transition shadow">
-                            <i class="fa-solid fa-pen-to-square mr-2"></i> Isi Kuesioner Dosen Sekarang
-                        </a>
-                    </div>
-                ',
-            ],
-            [
-                'slug' => 'home-2',
-                'title' => 'Kuesioner Pembimbing Laboratorium',
-                'banner_image' => '/storage/carousels/beranda-web-4.jpg',
-                'order_index' => 11,
-                'is_published' => true,
-                'content' => '
-                    <div class="space-y-6">
-                        <div class="p-6 bg-slate-50 rounded-2xl border border-slate-200">
-                            <h4 class="font-bold text-slate-900 mb-2">Formulir Evaluasi Pendampingan Laboratorium</h4>
-                            <p class="text-sm text-slate-700 leading-relaxed">
-                                Selamat datang para pendamping laboratorium, dimohon untuk mengisi form evaluasi berikut sebagai masukan pelaksanaan praktikum:
-                            </p>
-                            <div class="mt-4 flex flex-wrap gap-4">
-                                <a href="https://s.surveyplanet.com/2f9txvOoO" target="_blank" class="px-5 py-2.5 bg-blue-600 text-white font-bold rounded-xl text-xs hover:bg-blue-700 transition">
-                                    Evaluasi Diri Saya
-                                </a>
-                                <a href="https://s.surveyplanet.com/_Nke140x6" target="_blank" class="px-5 py-2.5 bg-sky-600 text-white font-bold rounded-xl text-xs hover:bg-sky-700 transition">
-                                    Evaluasi Mahasiswa Saya
-                                </a>
+                    <div class="space-y-8">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div class="p-6 bg-white rounded-2xl border border-slate-200 shadow-sm space-y-3">
+                                <div class="text-cyan-700 text-2xl"><i class="fa-solid fa-copyright"></i></div>
+                                <h3 class="text-xl font-bold text-slate-900">Sentra HKI</h3>
+                                <p class="text-sm text-slate-700 leading-relaxed">
+                                    Melayani konsultasi, verifikasi berkas, dan pendaftaran Hak Cipta (buku, modul, poster, aplikasi, video edukasi) serta Paten Sederhana ke Direktorat Jenderal Kekayaan Intelektual (DJKI) Kemenkumham RI.
+                                </p>
+                            </div>
+                            <div class="p-6 bg-white rounded-2xl border border-slate-200 shadow-sm space-y-3">
+                                <div class="text-indigo-700 text-2xl"><i class="fa-solid fa-book-open"></i></div>
+                                <h3 class="text-xl font-bold text-slate-900">Publikasi & Insentif Jurnal</h3>
+                                <p class="text-sm text-slate-700 leading-relaxed">
+                                    Mendampingi publikasi artikel ilmiah pada jurnal nasional terakreditasi SINTA 1–6 serta jurnal internasional bereputasi Scopus/WoS, didukung program insentif publikasi dan penerbitan buku ber-ISBN.
+                                </p>
                             </div>
                         </div>
                     </div>
@@ -1479,7 +900,7 @@ class DatabaseSeeder extends Seeder
             Page::updateOrCreate(['slug' => $p['slug']], $p);
         }
 
-        // 12. Hierarchical Navigation Menus (100% Matched to spmi.stikespantiwaluya.ac.id)
+        // 12. Hierarchical Navigation Menus for LPPM
         NavMenu::truncate();
 
         // 1. Beranda
@@ -1492,9 +913,9 @@ class DatabaseSeeder extends Seeder
             'parent_id' => null,
         ]);
 
-        // 2. Profil LPMI (Dropdown)
+        // 2. Profil LPPM (Dropdown)
         $menuProfil = NavMenu::create([
-            'label' => 'Profil LPMI',
+            'label' => 'Profil LPPM',
             'url' => '#',
             'target' => '_self',
             'order_index' => 2,
@@ -1502,34 +923,34 @@ class DatabaseSeeder extends Seeder
             'parent_id' => null,
         ]);
 
-        NavMenu::create(['label' => 'LPMI SPWM', 'url' => '/halaman/profil-lpmi', 'target' => '_self', 'order_index' => 1, 'is_active' => true, 'parent_id' => $menuProfil->id]);
+        NavMenu::create(['label' => 'Tentang LPPM', 'url' => '/halaman/profil-lppm', 'target' => '_self', 'order_index' => 1, 'is_active' => true, 'parent_id' => $menuProfil->id]);
         NavMenu::create(['label' => 'Visi & Misi', 'url' => '/halaman/visi-misi', 'target' => '_self', 'order_index' => 2, 'is_active' => true, 'parent_id' => $menuProfil->id]);
         NavMenu::create(['label' => 'Struktur Organisasi', 'url' => '/halaman/struktur-organisasi', 'target' => '_self', 'order_index' => 3, 'is_active' => true, 'parent_id' => $menuProfil->id]);
         NavMenu::create(['label' => 'Tugas & Fungsi', 'url' => '/halaman/tugas-fungsi', 'target' => '_self', 'order_index' => 4, 'is_active' => true, 'parent_id' => $menuProfil->id]);
 
-        // 3. Dokumen SPMI
+        // 3. Penelitian
         NavMenu::create([
-            'label' => 'Dokumen SPMI',
-            'url' => '/halaman/dokumen-spmi',
+            'label' => 'Penelitian',
+            'url' => '/halaman/penelitian',
             'target' => '_self',
             'order_index' => 3,
             'is_active' => true,
             'parent_id' => null,
         ]);
 
-        // 4. AMI
+        // 4. Pengabdian
         NavMenu::create([
-            'label' => 'AMI',
-            'url' => '/halaman/halaman-ami',
+            'label' => 'Pengabdian',
+            'url' => '/halaman/pengabdian-masyarakat',
             'target' => '_self',
             'order_index' => 4,
             'is_active' => true,
             'parent_id' => null,
         ]);
 
-        // 5. Layanan (Dropdown)
-        $menuLayanan = NavMenu::create([
-            'label' => 'Layanan',
+        // 5. KEPK & HKI (Dropdown)
+        $menuKepkHki = NavMenu::create([
+            'label' => 'KEPK & HKI',
             'url' => '#',
             'target' => '_self',
             'order_index' => 5,
@@ -1537,28 +958,22 @@ class DatabaseSeeder extends Seeder
             'parent_id' => null,
         ]);
 
-        NavMenu::create(['label' => 'Pengaduan Mutu', 'url' => 'https://forms.gle/Dy9w93G3cTWnuaFL7', 'target' => '_blank', 'order_index' => 1, 'is_active' => true, 'parent_id' => $menuLayanan->id]);
-        NavMenu::create(['label' => 'Pengajuan Dokumen Mutu', 'url' => 'https://forms.gle/xgxqBtrso39iddj16', 'target' => '_blank', 'order_index' => 2, 'is_active' => true, 'parent_id' => $menuLayanan->id]);
-        NavMenu::create(['label' => 'Semua Layanan Mutu', 'url' => '/layanan', 'target' => '_self', 'order_index' => 3, 'is_active' => true, 'parent_id' => $menuLayanan->id]);
+        NavMenu::create(['label' => 'Komite Etik (KEPK)', 'url' => '/halaman/komite-etik-kepk', 'target' => '_self', 'order_index' => 1, 'is_active' => true, 'parent_id' => $menuKepkHki->id]);
+        NavMenu::create(['label' => 'Sentra HKI & Publikasi', 'url' => '/halaman/sentra-hki-publikasi', 'target' => '_self', 'order_index' => 2, 'is_active' => true, 'parent_id' => $menuKepkHki->id]);
 
-        // 6. Survey Kepuasan (Dropdown)
-        $menuSurvey = NavMenu::create([
-            'label' => 'Survey Kepuasan',
-            'url' => '#',
+        // 6. Layanan
+        NavMenu::create([
+            'label' => 'Layanan',
+            'url' => '/layanan',
             'target' => '_self',
             'order_index' => 6,
             'is_active' => true,
             'parent_id' => null,
         ]);
 
-        NavMenu::create(['label' => 'Survey Kepuasan Dosen', 'url' => 'https://forms.gle/34r6wctMrXQpfA45A', 'target' => '_blank', 'order_index' => 1, 'is_active' => true, 'parent_id' => $menuSurvey->id]);
-        NavMenu::create(['label' => 'Survey Kepuasan Tendik', 'url' => 'https://forms.gle/WmXDkgTMayNVpz6L6', 'target' => '_blank', 'order_index' => 2, 'is_active' => true, 'parent_id' => $menuSurvey->id]);
-        NavMenu::create(['label' => 'Survey Kepuasan Mahasiswa', 'url' => '/halaman/kuesioner-mahasiswa', 'target' => '_self', 'order_index' => 3, 'is_active' => true, 'parent_id' => $menuSurvey->id]);
-        NavMenu::create(['label' => 'Laporan Hasil Survei', 'url' => '/halaman/laporansurveykepuasan-2', 'target' => '_self', 'order_index' => 4, 'is_active' => true, 'parent_id' => $menuSurvey->id]);
-
-        // 7. Unduhan (Dropdown)
-        $menuUnduhan = NavMenu::create([
-            'label' => 'Unduhan',
+        // 7. Berita & Agenda (Dropdown)
+        $menuInfo = NavMenu::create([
+            'label' => 'Berita & Agenda',
             'url' => '#',
             'target' => '_self',
             'order_index' => 7,
@@ -1566,22 +981,14 @@ class DatabaseSeeder extends Seeder
             'parent_id' => null,
         ]);
 
-        NavMenu::create(['label' => 'Dokumen Mutu (Folder Drive)', 'url' => 'https://drive.google.com/drive/folders/1-7mDzdzcnp3O5LbvQqCowtHqLetXU84O?usp=drive_link', 'target' => '_blank', 'order_index' => 1, 'is_active' => true, 'parent_id' => $menuUnduhan->id]);
-        NavMenu::create(['label' => 'Renstra Institusi', 'url' => 'https://drive.google.com/file/d/1YPc2CRsVJoLWqyQG4xeZ01kc9-X35Kzv/view?usp=drive_link', 'target' => '_blank', 'order_index' => 2, 'is_active' => true, 'parent_id' => $menuUnduhan->id]);
-        NavMenu::create(['label' => 'Renop Institusi', 'url' => 'https://drive.google.com/drive/folders/1ycvGF9eyfy1cYTTS-589HHqIlcsL5yQg?usp=drive_link', 'target' => '_blank', 'order_index' => 3, 'is_active' => true, 'parent_id' => $menuUnduhan->id]);
-        NavMenu::create(['label' => 'Kebijakan SPMI', 'url' => 'https://drive.google.com/file/d/18RCOMR2QteF4gctv40__g3SZp-BCw1I8/view?usp=drive_link', 'target' => '_blank', 'order_index' => 4, 'is_active' => true, 'parent_id' => $menuUnduhan->id]);
-        NavMenu::create(['label' => 'Standar SNDIKTI & SNPT', 'url' => 'https://drive.google.com/drive/folders/1Sv0ZO3qRocBa6yeaNBvdnxdQNgkxQmGy?usp=drive_link', 'target' => '_blank', 'order_index' => 5, 'is_active' => true, 'parent_id' => $menuUnduhan->id]);
-        NavMenu::create(['label' => 'SOP Institusi', 'url' => 'https://drive.google.com/drive/folders/1QBryp28QyWJkWlYYti9qwmFN84mHCfnc?usp=drive_link', 'target' => '_blank', 'order_index' => 6, 'is_active' => true, 'parent_id' => $menuUnduhan->id]);
-        NavMenu::create(['label' => 'Formulir Mutu', 'url' => 'https://drive.google.com/drive/folders/17VIWEdXyLRdztCxpCwJcd8kYUYad688q?usp=drive_link', 'target' => '_blank', 'order_index' => 7, 'is_active' => true, 'parent_id' => $menuUnduhan->id]);
-        NavMenu::create(['label' => 'Laporan AMI', 'url' => 'https://drive.google.com/drive/folders/12IkJCQb32-Vc8wV3BxxooY-jjQs3TVGo?usp=drive_link', 'target' => '_blank', 'order_index' => 8, 'is_active' => true, 'parent_id' => $menuUnduhan->id]);
-        NavMenu::create(['label' => 'Laporan MONEV', 'url' => 'https://drive.google.com/drive/folders/1s8QOMcfcOGr0HlJJ1SIqDd7YHEHPyCvG?usp=drive_link', 'target' => '_blank', 'order_index' => 9, 'is_active' => true, 'parent_id' => $menuUnduhan->id]);
-        NavMenu::create(['label' => 'Laporan RTM', 'url' => 'https://drive.google.com/drive/folders/14-mFE32BRvJ3q3cHOQ-8OqrXyn75XHdQ?usp=drive_link', 'target' => '_blank', 'order_index' => 10, 'is_active' => true, 'parent_id' => $menuUnduhan->id]);
-        NavMenu::create(['label' => 'Pusat Unduhan Lengkap', 'url' => '/unduhan', 'target' => '_self', 'order_index' => 11, 'is_active' => true, 'parent_id' => $menuUnduhan->id]);
+        NavMenu::create(['label' => 'Berita & Pengumuman', 'url' => '/berita', 'target' => '_self', 'order_index' => 1, 'is_active' => true, 'parent_id' => $menuInfo->id]);
+        NavMenu::create(['label' => 'Agenda Kegiatan', 'url' => '/agenda', 'target' => '_self', 'order_index' => 2, 'is_active' => true, 'parent_id' => $menuInfo->id]);
+        NavMenu::create(['label' => 'Galeri Kegiatan', 'url' => '/galeri', 'target' => '_self', 'order_index' => 3, 'is_active' => true, 'parent_id' => $menuInfo->id]);
 
-        // 8. Akreditasi & Regulasi
+        // 8. Unduhan
         NavMenu::create([
-            'label' => 'Akreditasi & Regulasi',
-            'url' => '/halaman/akred-regulasi',
+            'label' => 'Unduhan',
+            'url' => '/unduhan',
             'target' => '_self',
             'order_index' => 8,
             'is_active' => true,
